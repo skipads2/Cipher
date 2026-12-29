@@ -25,7 +25,7 @@
 
   const go = async () => {
     const id = location.hash.slice(1) || 'home',
-      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved)-(.+)$/);
+      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve)-(.+)$/);
     document.body.classList.remove('nav');
     $('#menu').setAttribute('aria-expanded', 'false');
     if (!CA.ready && !LIGHT.test(id)) {

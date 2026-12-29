@@ -11,6 +11,7 @@
     ['escape', 'Escape room', 'cases puzzles story'],
     ['daily', 'Daily cipher', 'challenge today'],
     ['lab', 'Cipher laboratory', 'tools encoder decoder'],
+    ['solve', 'Solve it for me', 'automatic solver crack decode unknown'],
     ['workbench', 'Cryptanalysis workbench', 'paste ciphertext analyse solve'],
     ['enigma', 'Enigma simulator', 'rotor plugboard machine'],
     ['attacks', 'Attack simulator', 'timing power fault toy'],
@@ -96,6 +97,13 @@
     ['cribdrag', 'Crib dragger', '', 'crib', 'cribs'],
     ['pattern', 'Word-pattern search', '', 'pattern', 'digraphs'],
     ['entropy', 'Entropy calculator', '', 'entropy', 'entropy'],
+    ['autosolve', 'Solve it for me', 'automatic solver unknown cipher crack decode', 'auto', 'recognise'],
+    ['autokeysolver', 'Autokey breaker', '', 'breaker:autokey', 'autokey'],
+    ['hillsolver', 'Hill breaker', 'matrix', 'breaker:hill', 'hill'],
+    ['bifidsolver', 'Bifid breaker', '', 'breaker:bifid', 'bifid'],
+    ['adfgvxsolver', 'ADFGVX breaker', 'adfgx', 'breaker:adfgvx', 'adfgvx'],
+    ['nihilistsolver', 'Nihilist breaker', '', 'breaker:nihilist', 'nihilist'],
+    ['enigmabreaker', 'Enigma breaker', 'ciphertext only rotor', 'enigmabreak', 'enigma-broken'],
     ['sha', 'Hash demonstrator', 'sha md5', 'hash', 'hash-functions'],
     ['rsa', 'RSA calculator', '', 'rsa', 'rsa'],
     ['dh', 'Diffie–Hellman', '', 'dh', 'diffie-hellman'],
@@ -113,7 +121,7 @@
   ];
   const GROUP = [
     ['Study', ['curriculum', 'campaign', 'escape', 'daily']],
-    ['Instruments', ['lab', 'workbench', 'enigma', 'attacks', 'agents', 'console', 'generator', 'identify']],
+    ['Instruments', ['solve', 'lab', 'workbench', 'enigma', 'attacks', 'agents', 'console', 'generator', 'identify']],
     ['Records', ['archive', 'unsolved', 'timeline', 'evolution', 'glossary', 'formulas', 'reference', 'compare']],
     ['Your desk', ['progress', 'notebook', 'mistakes', 'revision', 'exam', 'preferences']],
   ];

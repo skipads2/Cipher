@@ -1357,3 +1357,76 @@ dialog input {
 .lh + .scroll {
   margin-top: 24px;
 }
+
+/* automatic solver */
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+  font: 500 19px/1.3 var(--ui);
+  color: var(--parch2);
+  border-left: 5px solid currentColor;
+  padding: 6px 0 6px 14px;
+}
+.verdict b {
+  font: 600 24px/1.1 var(--read);
+  color: inherit;
+}
+.verdict.good b {
+  color: var(--em2);
+}
+.verdict.gold b {
+  color: var(--gold);
+}
+.verdict.bad b {
+  color: var(--crim2);
+}
+.verdict.good {
+  border-color: var(--em2);
+}
+.verdict.gold {
+  border-color: var(--gold);
+}
+.verdict.bad {
+  border-color: var(--crim2);
+}
+details > summary {
+  cursor: pointer;
+  font: 600 17px var(--ui);
+  color: var(--txt2);
+  min-height: 32px;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 2px;
+  font: 500 16.5px/1.3 var(--ui);
+}
+.steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 12px;
+  background: #0a1220;
+  border-radius: 3px;
+  margin: 0;
+}
+.steps small {
+  color: var(--txt2);
+  text-align: right;
+}
+.steps li.solved {
+  box-shadow: inset 4px 0 var(--em2);
+}
+.steps li.possible {
+  box-shadow: inset 4px 0 var(--gold);
+}
+.steps li.running {
+  box-shadow: inset 4px 0 var(--s2);
+}
+.steps li.wait {
+  opacity: 0.55;
+}

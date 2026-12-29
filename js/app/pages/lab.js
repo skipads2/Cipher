@@ -2,12 +2,13 @@
 (function () {
   const { $, $$, md, inl, AZ, S, stat, stats, main, R, esc, words, page, done, mdone, due, app, wspec, head, meter } =
     CA.kit;
-  const LG = [
-    ['Classical ciphers', 0, 34],
-    ['Encodings', 34, 48],
-    ['Codebreaking', 48, 62],
-    ['Modern and other', 62, 99],
-  ];
+  const at = id => CA.LAB.findIndex(x => x[0] === id),
+    LG = [
+      ['Classical ciphers', 0, at('morse')],
+      ['Encodings', at('morse'), at('freq')],
+      ['Codebreaking', at('freq'), at('sha')],
+      ['Modern and other', at('sha'), 999],
+    ];
   R.lab = id => {
     const t = CA.LAB.find(x => x[0] === id);
     if (!t) {
@@ -48,6 +49,17 @@
       app('enigma', 'full') +
       `<div class="doc"><h2 style="margin-top:0">Try this</h2>${md('1. Set rotors **II, IV, V**, reflector **B**, rings **B, U, L**, start **B, L, A**, and plugs ‹AV BS CG DL FU HZ IN KM OW RX›.\n2. Paste ‹EDPUDNRGYSZRCXNUYTPOMRMBOFKTBZREZKMLXLVEFGUEYSIO› into the message box.\n3. Read the tape: *Aufklärungsabteilung von Kurtinowa*, a reconnaissance unit reporting from the Russian front on 7 July 1941.\n\nWhy does the same setting both encrypt and decrypt? How does the current find its way through? Start with [[enigma-overview]], then see how it was beaten in [[enigma-broken]] and [[bombe]].')}</div>`;
   };
+  R.solve = arg => {
+    main().innerHTML =
+      head(
+        'Solve it for me',
+        'The Academy’s solvers, run in order on whatever you paste. Then read the lesson for the cipher it found: the point is to learn why it fell.',
+      ) +
+      app('auto', arg || '') +
+      `<div class="doc"><h2 style="margin-top:0">What it can and cannot do</h2>${md(
+        '- It assumes the plaintext is **English**. It strips Morse, binary, hex, Base64 and other encodings first, up to five layers.\n- It breaks Caesar, Atbash, affine, simple and keyword substitution, Vigenère, Beaufort, Gronsfeld, autokey, rail fence, scytale, route and columnar transposition, Hill (2 × 2 and 3 × 3), Playfair, Bifid, keyed Polybius, ADFGX, ADFGVX and Nihilist.\n- Short texts are hard for any method. Below the [[information|unicity distance]] several keys give sensible English, so the verdict says *possible* rather than *solved*.\n- It will not break modern ciphers such as AES. That is the point of them: see [[i-brute]].\n- For machines, use the [[lab-enigmabreaker|Enigma breaker]] and the [[bombe]].',
+      )}</div>`;
+  };
   R.workbench = () => {
     const s0 = S.s.tools.wb || CA.samples.vig;
     main().innerHTML =
@@ -57,6 +69,7 @@
       ) +
       `<div class="app"><label class="f w"><span>Ciphertext</span><textarea id="wt" rows="5" spellcheck="false">${esc(s0)}</textarea></label><div class="row"><button class="b s" data-l="sub">Load a substitution</button><button class="b s" data-l="vig">a Vigenère</button><button class="b s" data-l="col">a transposition</button><button class="b s" data-l="pf">a Playfair</button><button class="b s" id="wc">Letters only, in fives</button></div><div id="wi"></div></div><div class="tabs" id="wb"></div><div id="wo"></div>`;
     const T = [
+      ['Solve it for me', 'auto'],
       ['Identify', 'ident'],
       ['Frequencies', 'freq'],
       ['N-grams', 'ngrams'],

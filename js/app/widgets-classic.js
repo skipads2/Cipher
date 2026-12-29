@@ -899,7 +899,9 @@
         last = null;
       const RN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'],
         KB = ['QWERTZUIO', 'ASDFGHJK', 'PYXCVBNML'];
-      el.innerHTML = `<header><h2 class="h4">Enigma ${full ? 'M3 / M4 simulator' : 'machine'}</h2><button class="b s" data-r>Reset to start position</button></header>${full ? '<div class="row"><label class="f n"><span>Model</span><select data-c="m4"><option value="">M3, three rotors</option><option value="1">M4 naval, four rotors</option></select></label></div>' : ''}<div class="row" data-set></div><div data-win style="display:flex;gap:10px;justify-content:center"></div><div data-path></div><p class="note" data-n style="min-height:3em">Type on the keyboard below. A lamp shows the enciphered letter.</p><div class="two"><div class="kb" data-l aria-hidden="true"></div><div class="kb" data-k></div></div><div data-pb></div><div class="two"><label class="f w"><span>Type or paste a whole message</span><textarea data-in rows="2" spellcheck="false" placeholder="ANGRIFF IM MORGENGRAUEN"></textarea></label><div><p class="note">Tape</p><div class="out" data-o aria-live="polite"></div></div></div><div class="row"><button class="b s" data-bk>Decipher the tape: reset and feed it back in</button><button class="b s" data-cp>Copy output</button></div>`;
+      el.innerHTML = `<header><h2 class="h4">Enigma ${full ? 'M3 / M4 simulator' : 'machine'}</h2><button class="b s" data-r>Reset to start position</button></header><details class="eset" open><summary>Machine settings <small data-sum></small></summary>${full ? '<div class="row"><label class="f n"><span>Model</span><select data-c="m4"><option value="">M3, three rotors</option><option value="1">M4 naval, four rotors</option></select></label></div>' : ''}<div class="row" data-set></div></details><div data-win style="display:flex;gap:10px;justify-content:center"></div><div data-path></div><p class="note" data-n style="min-height:3em">Type on the keyboard below. A lamp shows the enciphered letter.</p><div class="two"><div class="kb" data-l aria-hidden="true"></div><div class="kb" data-k></div></div><div data-pb></div><div class="two"><label class="f w"><span>Type or paste a whole message</span><textarea data-in rows="2" spellcheck="false" placeholder="ANGRIFF IM MORGENGRAUEN"></textarea></label><div><p class="note">Tape</p><div class="out" data-o aria-live="polite"></div></div></div><div class="row"><button class="b s" data-bk>Decipher the tape: reset and feed it back in</button><button class="b s" data-cp>Copy output</button></div>`;
+      // On a phone the settings fold away so the keyboard and lamps are on the first screen.
+      if (matchMedia('(max-width: 600px)').matches) $('details.eset', el).open = false;
       const cfg = () => ({ ...st, rotors: st.m4 ? st.rotors : st.rotors.slice(-3) }),
         reset = () => {
           E = CA.enigma(cfg());
@@ -966,6 +968,9 @@
       const draw = () => {
         const pos = E.pos(),
           pl = CA.parsePlugs(st.plugs);
+        const sm = $('[data-sum]', el);
+        if (sm)
+          sm.textContent = `${cfg().rotors.join(' ')} · rings ${cfg().rings} · ${st.reflector || 'B'}${st.plugs ? ' · ' + st.plugs.trim().split(/\s+/).length + ' plugs' : ''}`;
         $('[data-win]', el).innerHTML = [...pos]
           .map((c, i) => {
             const j = ix(c);

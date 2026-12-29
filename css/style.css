@@ -1647,3 +1647,15 @@ html[data-theme='day'] .wheel text {
     border: 1px solid #999 !important;
   }
 }
+
+details.eset {
+  margin: 4px 0 10px;
+}
+details.eset > summary {
+  padding: 6px 0;
+}
+details.eset small {
+  color: var(--txt2);
+  font-weight: 500;
+  margin-left: 8px;
+}

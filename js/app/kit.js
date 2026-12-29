@@ -166,18 +166,18 @@
       GROUP.map(([g, l], gi) => {
         // a group folds away when its heading is pressed, but never while it holds the current page
         const shut = (S.s.ui.fold || []).includes(g) && !l.some(act);
-        return `<button class="g" aria-expanded="${!shut}" aria-controls="ng${gi}" data-g="${g}">${g}</button><div id="ng${gi}"${shut ? ' hidden' : ''}>${l.map(i => `<a class="n" href="#${i}"${act(i) ? ' aria-current="page"' : ''}>${page(i)[1]}<span>${n[i] ?? ''}</span></a>`).join('')}</div>`;
+        return `<button class="g" aria-expanded="${!shut}" aria-controls="ng${gi}" data-grp="${g}">${g}</button><div id="ng${gi}"${shut ? ' hidden' : ''}>${l.map(i => `<a class="n" href="#${i}"${act(i) ? ' aria-current="page"' : ''}>${page(i)[1]}<span>${n[i] ?? ''}</span></a>`).join('')}</div>`;
       }).join('');
     $('#nav').onclick = e => {
       const b = e.target.closest('button.g');
       if (!b) return;
       const f = (S.s.ui.fold = S.s.ui.fold || []),
-        g = b.dataset.g,
+        g = b.dataset.grp,
         x = f.indexOf(g);
       x < 0 ? f.push(g) : f.splice(x, 1);
       S.save();
       CA.chrome();
-      $(`#nav button[data-g="${g}"]`).focus();
+      $(`#nav button[data-grp="${g}"]`).focus();
     };
     if (ca) {
       const e = $(`#nav a[href="${ca}"]`);

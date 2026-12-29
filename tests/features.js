@@ -1,0 +1,159 @@
+// Drives the features added for guided study and automatic solving, in a real browser:
+// the solver and its links, placement, guided paths, mistakes that close, exam resume, appearance and navigation.
+const { chromium } = require('playwright'),
+  path = require('path'),
+  url = 'file://' + path.join(__dirname, '..', 'index.html');
+const bad = [],
+  ok = (c, m) => (c ? console.log('ok  ', m) : (bad.push(m), console.log('FAIL', m)));
+
+(async () => {
+  const b = await chromium.launch(),
+    c = await b.newContext({ viewport: { width: 1200, height: 900 } }),
+    p = await c.newPage();
+  p.on('pageerror', e => bad.push('page error: ' + e.message));
+  const to = async h => {
+    await p.evaluate(h => (location.hash = h), h);
+    await p.waitForTimeout(250);
+  };
+  await p.goto(url);
+  await p.evaluate(() => CA.loadLater());
+
+  // 1. The solver, from its page and from a link
+  await to('solve');
+  await p.click('[data-g]');
+  await p.waitForFunction(
+    () => document.querySelector('.verdict') && !document.querySelector('[data-g]').disabled,
+    null,
+    {
+      timeout: 90000,
+    },
+  );
+  ok(/Solved/.test(await p.locator('.verdict').innerText()), 'the sample intercept is solved');
+  const link = await p.evaluate(() => CA.solveLink('Wkh ehvw zdb wr nhhs d vhfuhw lv wr whoo qr rqh dw doo'));
+  await p.goto(link);
+  await p.waitForSelector('.verdict', { timeout: 30000 });
+  ok(/Caesar/.test(await p.locator('.verdict').innerText()), 'a solve link opens and solves its ciphertext');
+  ok(
+    await p.evaluate(() => CA.solveUnlink(CA.solveLink('Ünïcødé ✓').split('#solve-')[1]) === 'Ünïcødé ✓'),
+    'solve links keep any text intact',
+  );
+
+  // 2. Placement: answer the first module's questions right, the rest "I don't know"
+  await to('placement');
+  for (let i = 0; i < 18; i++) {
+    if (i < 2) {
+      await p.evaluate(() => {
+        const d = document.querySelector('#pl .doc'),
+          flat = s => s.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>|&\w+;/g, '').replace(/\W/g, ''),
+          q = CA.lessonList.flatMap(l => l.quiz).find(x => flat(d.innerText).includes(flat(CA.md(x.q))));
+        if (q.a) {
+          d.querySelector('input').value = q.a[0];
+          d.querySelector('.quiz button').click();
+        } else {
+          const right = flat(CA.md(q.o.find(x => x[1])[0]));
+          [...d.querySelectorAll('.opt')].find(o => flat(o.innerHTML) === right).click();
+        }
+      });
+      await p.locator('#pl .b.p').click();
+    } else await p.getByRole('button', { name: 'I don’t know' }).click();
+  }
+  ok(/Module II/.test(await p.locator('#pl h2').innerText()), 'placement suggests the first module with a miss');
+  await p.click('#mk');
+  const known = await p.evaluate(() => CA.modules[0].lessons.every(l => CA.store.s.lessons[l.id].known));
+  ok(known, 'earlier lessons can be marked as known');
+  ok(
+    await p.evaluate(() => !CA.store.s.ach.ten && !CA.store.s.ach.first),
+    'lessons marked as known earn no lesson achievements',
+  );
+
+  // 3. Guided path drives the home page
+  await to('paths');
+  await p.click('[data-p=machines]');
+  await p.waitForTimeout(300);
+  const first = await p.evaluate(() => CA.lessonById[CA.PATHS.find(x => x.id === 'machines').ids[0]].title);
+  ok((await p.locator('main h1').innerText()) === first, 'following a path opens its first lesson');
+  await to('home');
+  ok((await p.locator('.hero .b.p').innerText()).includes(first), 'home continues the path');
+
+  // 4. Mistakes close when the question is answered correctly
+  const qid = await p.evaluate(() => {
+    const q = CA.lessonList[20].quiz[0];
+    CA.store.quiz(q.id, false, { q: q.q, given: 'x', right: 'y', lesson: CA.lessonList[20].id });
+    return q.id;
+  });
+  await to('mistakes');
+  ok(/Open: 1/.test(await p.locator('main').innerText()), 'a wrong answer opens a mistake');
+  await p.evaluate(id => CA.store.quiz(id, true), qid);
+  await to('progress');
+  await to('mistakes');
+  ok(
+    /Open: 0/.test(await p.locator('main').innerText()) && /Corrected: 1/.test(await p.locator('main').innerText()),
+    'a right answer closes it',
+  );
+
+  // 5. The exam survives leaving the page
+  await to('exam');
+  await p.click('#xs');
+  await p.locator('#xb .opt, #xb input').first().waitFor();
+  if (await p.locator('#xb .opt').count()) await p.locator('#xb .opt').first().click();
+  else {
+    await p.fill('#xb input', 'x');
+    await p.locator('#xb .quiz button').click();
+  }
+  await p.reload();
+  await p.evaluate(() => CA.loadLater());
+  await to('home');
+  await to('exam');
+  ok((await p.locator('#xc').count()) === 1, 'an unfinished exam can be continued');
+  await p.click('#xc');
+  ok(/Question 2 of 18/.test(await p.locator('#xb').innerText()), 'it continues at the next question');
+
+  // 6. Appearance is kept and applied before the page draws
+  await to('preferences');
+  await p.selectOption('#pt', 'day');
+  await p.selectOption('#pz', 'l');
+  await p.reload();
+  ok(
+    await p.evaluate(
+      () => document.documentElement.dataset.theme === 'day' && document.documentElement.dataset.size === 'l',
+    ),
+    'theme and text size survive a reload',
+  );
+  await p.evaluate(() => {
+    CA.store.s.ui = {};
+    CA.store.save();
+  });
+
+  // 7. Navigation groups fold, but never hide the current page
+  await to('glossary');
+  await p.click('#nav button[data-grp="Records"]');
+  ok((await p.locator('#nav a[href="#glossary"]').isVisible()) === true, 'the group with the current page stays open');
+  await to('home');
+  ok((await p.locator('#nav a[href="#glossary"]').isVisible()) === false, 'a folded group hides its links');
+  await p.click('#nav button[data-grp="Records"]');
+  ok(await p.locator('#nav a[href="#glossary"]').isVisible(), 'and opens again');
+
+  // 8. Saved progress from before these changes still loads
+  await p.evaluate(() => {
+    const old = {
+      v: 1,
+      xp: 120,
+      lessons: { caesar: { done: 1, time: 60 } },
+      quiz: {},
+      mistakes: [{ id: 'x', t: 1, q: 'q', given: 'a', right: 'b', lesson: 'caesar' }],
+    };
+    localStorage.setItem('cipher-academy-v1', JSON.stringify(old));
+  });
+  await p.reload();
+  await p.evaluate(() => CA.loadLater());
+  await to('mistakes');
+  ok(
+    (await p.evaluate(() => CA.store.s.xp === 120 && CA.store.s.lessons.caesar.done)) &&
+      /Open: 1/.test(await p.locator('main').innerText()),
+    'an old record loads with its XP, lessons and mistakes',
+  );
+
+  await b.close();
+  console.log(bad.length ? bad.length + ' problems' : '0 problems');
+  process.exit(bad.length ? 1 : 0);
+})();

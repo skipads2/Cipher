@@ -891,7 +891,7 @@
         A = P(g, a),
         Q = P(g, b),
         M = P(g, m);
-      return `<table><tr><th></th><th>Alice</th><th>Mallory</th><th>Bob</th></tr><tr><td>Sends</td><td class="m">${A}</td><td class="m">${M} to both</td><td class="m">${Q}</td></tr><tr><td>Receives</td><td class="m">${M}</td><td class="m">${A}, ${Q}</td><td class="m">${M}</td></tr><tr><td>Shared key</td><td class="m">${P(M, a)}</td><td class="m">${P(A, m)} and ${P(Q, m)}</td><td class="m">${P(M, b)}</td></tr></table>${v.s ? '<p class="good">Alice checks Bob’s signature on the value she received. It does not cover Mallory’s number, so she stops. This is what certificates are for.</p>' : '<p class="bad">Alice and Bob each share a key with Mallory, who decrypts, reads, re-encrypts and forwards. Neither notices.</p>'}`;
+      return `<table><tr><th><span class="sr">Value</span></th><th>Alice</th><th>Mallory</th><th>Bob</th></tr><tr><td>Sends</td><td class="m">${A}</td><td class="m">${M} to both</td><td class="m">${Q}</td></tr><tr><td>Receives</td><td class="m">${M}</td><td class="m">${A}, ${Q}</td><td class="m">${M}</td></tr><tr><td>Shared key</td><td class="m">${P(M, a)}</td><td class="m">${P(A, m)} and ${P(Q, m)}</td><td class="m">${P(M, b)}</td></tr></table>${v.s ? '<p class="good">Alice checks Bob’s signature on the value she received. It does not cover Mallory’s number, so she stops. This is what certificates are for.</p>' : '<p class="bad">Alice and Bob each share a key with Mallory, who decrypts, reads, re-encrypts and forwards. Neither notices.</p>'}`;
     },
   });
   w('elgamal', {

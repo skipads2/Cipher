@@ -12,19 +12,22 @@ Progress, notes and bookmarks are stored in the browser. _Your record_ exports a
 
 ## What is inside
 
-| Part            | Contents                                                                                                                                                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Curriculum      | 9 modules, 189 lessons, each with the same ten sections; 67 central lessons also have an in-depth derivation                                                                                                                  |
-| Guided study    | placement test, six guided paths across the modules, a home page that always names the next lesson                                                                                                                            |
-| Solve it for me | paste any ciphertext: it strips encodings, reads the statistics and runs the likely attacks, with a verdict that respects the unicity distance; ciphertexts can be shared as links                                            |
-| Challenges      | encipher a message and send it as a link; the link carries only a SHA-256 fingerprint of the answer, so your friend has to break it                                                                                           |
-| Laboratory      | 83 instruments: ciphers, encodings, solvers and breakers, modern toy systems; each card shows a sample, and the index filters as you type                                                                                     |
-| Machines        | Enigma with animated signal path, Bombe, Lorenz, Hagelin, Purple, SIGABA                                                                                                                                                      |
-| Campaign        | 40 missions in five levels                                                                                                                                                                                                    |
-| Escape room     | 5 cases, each with 5 linked locks                                                                                                                                                                                             |
-| Archive         | 17 historical files and 10 unsolved mysteries                                                                                                                                                                                 |
-| Desk            | progress, spaced revision with a recall-first mode and glossary terms in Leitner boxes, a mistake log whose entries close when answered correctly, notebook, glossary, formula sheet, a final examination that can be resumed |
-| Appearance      | night and daylight themes, four text sizes, reduced motion, foldable navigation, print styles, keyboard shortcuts (press `?`)                                                                                                 |
+| Part            | Contents                                                                                                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Curriculum      | 9 modules, 189 lessons, each with the same ten sections; 67 central lessons also have an in-depth derivation                                                                                                                                        |
+| Guided study    | placement test, six guided paths across the modules, a home page that always names the next lesson                                                                                                                                                  |
+| Solve it for me | paste any ciphertext: it strips encodings, reads the statistics and runs the likely attacks, with a verdict that respects the unicity distance; ciphertexts can be shared as links                                                                  |
+| Challenges      | encipher a message and send it as a link; the link carries only a SHA-256 fingerprint of the answer, so your friend has to break it                                                                                                                 |
+| Games room      | cryptograms of real quotations, a sixty-second lightning quiz, memory match of signalling systems, Morse by ear (Koch method, with sound), Caesar sprint, frequency order, history in order, and moved-or-replaced; personal bests and achievements |
+| Guided breaks   | “break it with me” walkthroughs of a substitution and a Vigenère, where the learner makes each deduction; Diffie–Hellman with paint; language fingerprints; build-your-own cipher attacked by the solver; a printable paper cipher wheel            |
+| In every lesson | glossary terms explained in place (press one), and a list of key terms at the end                                                                                                                                                                   |
+| Laboratory      | 83 instruments: ciphers, encodings, solvers and breakers, modern toy systems; each card shows a sample, and the index filters as you type                                                                                                           |
+| Machines        | Enigma with animated signal path, Bombe, Lorenz, Hagelin, Purple, SIGABA                                                                                                                                                                            |
+| Campaign        | 40 missions in five levels                                                                                                                                                                                                                          |
+| Escape room     | 5 cases, each with 5 linked locks                                                                                                                                                                                                                   |
+| Archive         | 17 historical files and 10 unsolved mysteries                                                                                                                                                                                                       |
+| Desk            | progress, spaced revision with a recall-first mode and glossary terms in Leitner boxes, a mistake log whose entries close when answered correctly, notebook, glossary, formula sheet, a final examination that can be resumed                       |
+| Appearance      | night and daylight themes, four text sizes, reduced motion, foldable navigation, print styles, keyboard shortcuts (press `?`)                                                                                                                       |
 
 ## Layout
 
@@ -32,7 +35,7 @@ Progress, notes and bookmarks are stored in the browser. _Your record_ exports a
     js/core/      ciphers, encodings, analysis, machines, modern cryptography, attacks (pure functions, no DOM)
     js/app/       storage (store.js), interface (ui.js), instruments (widgets-*.js), shared page kit (kit.js),
                   pages/ one file per area, and the router (shell.js)
-    js/content/   all teaching text, missions, cases, archive (no logic)
+    js/content/   all teaching text, missions, cases, archive, facts (no logic)
     js/data/      English language model for the solvers
     vendor/       KaTeX and fonts, with their licences
     tests/        see below
@@ -44,6 +47,8 @@ Lessons use a small text format: `=== id | title | minutes | tags`, then section
 Only what the first page needs is loaded straight away: the core, the store, the interface and the lesson text. The language model, the instruments, KaTeX and the archive follow as `<script type="later" data-src="…">` tags once the first page is on screen (`CA.loadLater` in `js/app/shell.js`). A page that needs them waits for them. Code is formatted with Prettier (`.prettierrc`).
 
 Progress lives in `localStorage` under `cipher-academy-v1`. New fields are optional, so records saved by earlier versions keep working; `tests/features.js` checks this.
+
+                                   # games, walkthroughs, explainers, glossary terms, home facts, calendar
 
 ## Tests
 

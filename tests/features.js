@@ -240,6 +240,175 @@ const bad = [],
   ok(await p.locator('#keys').isVisible(), '? lists the shortcuts');
   await p.keyboard.press('Escape');
 
+  // 13. Games room: every game can be played to its end
+  // answer a walkthrough or quiz step by trying each choice until it is accepted
+  const accept = async root => {
+    const n = await p.locator(root + ' .wstep [data-k]').count();
+    for (let k = 0; k < n; k++) {
+      await p
+        .locator(root + ' .wstep [data-k]')
+        .nth(k)
+        .click();
+      if (await p.locator(root + ' .wstep [data-c]').count()) return p.locator(root + ' .wstep [data-c]').click();
+    }
+    throw new Error('no choice accepted in ' + root);
+  };
+  await to('games');
+  ok((await p.locator('.game-card').count()) === 8, 'the games room lists eight games');
+
+  await to('games-cryptogram');
+  for (let i = 0; i < 26 && !(await p.locator('.cg.won').count()); i++) await p.click('[data-h]');
+  ok(/Solved/.test(await p.locator('.game [data-m]').innerText()), 'a cryptogram can be solved, with hints');
+  ok((await p.evaluate(() => CA.store.s.games.cryptogram.plays)) === 1, 'the solve is recorded');
+
+  await to('games-memory');
+  const pairs = await p.evaluate(() => {
+    const c = document.querySelector('.game')._cards,
+      by = {};
+    c.forEach((x, i) => (by[x.id] = [...(by[x.id] || []), i]));
+    return Object.values(by);
+  });
+  for (const [a1, b1] of pairs) {
+    await p.locator('.mc').nth(a1).click();
+    await p.locator('.mc').nth(b1).click();
+  }
+  ok(
+    /All matched in 6 moves/.test(await p.locator('.game [data-m]').innerText()),
+    'memory match ends when all pairs are found',
+  );
+
+  await to('games-freqorder');
+  const fo = await p.$$eval('.game [data-c]', b => b.map(x => x.dataset.c));
+  const order = await p.evaluate(L => L.sort((a, b) => CA.an.EN[CA.AZ.indexOf(b)] - CA.an.EN[CA.AZ.indexOf(a)]), fo);
+  for (const c of order) await p.click(`.game [data-c="${c}"]`);
+  ok(/21 of 21/.test(await p.locator('.game [data-r]').innerText()), 'letters in true frequency order score 21 of 21');
+
+  await to('games-timeline');
+  const tl = await p.evaluate(() => {
+    const yr = d => {
+      const m = String(d).match(/(\d{1,4})/);
+      return /BC/.test(d) ? -m[1] : +m[1];
+    };
+    const flat = t =>
+      t
+        .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
+        .replace(/\[\[([^\]]+)\]\]/g, '$1')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\W/g, '')
+        .slice(0, 30);
+    return [...document.querySelectorAll('.game [data-k]')]
+      .map((b, k) => [
+        k,
+        CA.timeline.find(e => flat(CA.inl(e[1])).startsWith(b.innerText.replace(/\W/g, '').slice(0, 30))),
+      ])
+      .map(([k, e]) => [k, e ? yr(e[0]) : 0])
+      .sort((a, b) => a[1] - b[1])
+      .map(x => x[0]);
+  });
+  for (const k of tl) await p.locator('.game [data-k]').nth(k).click();
+  ok(/of 10/.test(await p.locator('.game [data-r]').innerText()), 'the timeline game scores an ordering');
+
+  await to('games-family');
+  for (let i = 0; i < 8; i++) {
+    await p.locator('.game [data-k]').first().click();
+    await p.locator('.game [data-n]').click();
+  }
+  ok(/of 8/.test(await p.locator('.game .verdict').innerText()), 'moved-or-replaced runs eight rounds');
+
+  await to('games-sprint');
+  await p.click('.game [data-go]');
+  for (let i = 0; i < 3; i++) {
+    const w = await p.evaluate(() => {
+      const c = document.querySelector('.game [data-c]').textContent;
+      return CA.an.caesar(c).sort((a, b) => b.score - a.score)[0].text;
+    });
+    await p.fill('.game [data-a]', w);
+    await p.locator('.game [data-a]').dispatchEvent('input');
+  }
+  ok((await p.locator('.game [data-s]').innerText()) === '3', 'Caesar sprint counts words read');
+
+  await to('games-lightning');
+  await p.click('.game [data-go]');
+  await p.locator('.game .opt').first().click();
+  await p.waitForTimeout(1000);
+  ok(/Score/.test(await p.locator('.game .hud').innerText()), 'the lightning round runs');
+
+  await to('games-morse');
+  await p.click('.game [data-go]');
+  ok(/Listening/.test(await p.locator('.game [data-m]').innerText()), 'Morse by ear plays a letter');
+  await p.locator('.game [data-l]').first().click();
+  ok(/Last 1 of 20/.test(await p.locator('.game [data-sc]').innerText()), 'and scores the answer');
+
+  // 14. Guided walkthroughs
+  await to('games-walk-vig');
+  for (let i = 0; i < 3; i++) await accept('main');
+  await p.click('main .wstep [data-g]');
+  ok(/keyword is LANTERN/.test(await p.locator('main').innerText()), 'the Vigenère walkthrough ends with the keyword');
+  await to('games-walk-sub');
+  for (let i = 0; i < 3; i++) await accept('main');
+  await p.click('main .wstep [data-x]');
+  await p.click('main .wstep [data-g]');
+  ok(/Broken\. The key was/.test(await p.locator('main').innerText()), 'the substitution walkthrough ends broken');
+  ok(await p.evaluate(() => !!CA.store.s.ach.guided), 'both walkthroughs earn an achievement');
+
+  // 15. Explainers in lessons
+  await to('lesson-frequency');
+  ok(
+    (await p.locator('[data-w=langid]').count()) === 1 && (await p.locator('[data-w=walk]').count()) === 1,
+    'the frequency lesson holds the new instruments',
+  );
+  ok(
+    (await p.evaluate(() => CA.langGuess(document.querySelector('[data-w=langid] textarea').value)[0][0])) === 'French',
+    'the language guesser recognises French',
+  );
+  ok(
+    (await p.evaluate(
+      () =>
+        CA.langGuess(
+          'Das Wetter war kalt und der Bahnhof war leer, als der letzte Zug endlich aus dem Norden ankam und niemand wartete.',
+        )[0][0],
+    )) === 'German',
+    'and German',
+  );
+  const terms = await p.locator('main button.gl').count();
+  ok(terms > 2, `glossary terms are marked in the lesson (${terms})`);
+  await p.locator('main .sec:not(.terms) button.gl').first().click();
+  ok(await p.locator('#glpop').isVisible(), 'pressing a term shows its meaning');
+  await p.keyboard.press('Escape');
+  ok(!(await p.locator('#glpop').isVisible()), 'Escape closes it');
+
+  await to('lesson-diffie-hellman');
+  await p.locator('[data-w=paint] [data-x="1"]').click();
+  for (let i = 0; i < 4; i++) await p.locator('[data-w=paint] [data-x="1"]').click();
+  ok(/Eve’s mix/.test(await p.locator('[data-w=paint]').innerText()), 'the paint exchange steps to the end');
+
+  await to('games-build');
+  ok(/one Caesar shift of 13/.test(await p.locator('main').innerText()), 'two Caesar shifts are explained as one');
+  await p.selectOption('[data-w=pipeline] [data-a]', 'columnar');
+  await p.click('[data-w=pipeline] [data-add]');
+  ok(/mixes substitution and transposition/.test(await p.locator('main').innerText()), 'mixing kinds is explained');
+
+  await to('games-craft');
+  ok((await p.locator('.craft svg').count()) === 2, 'the paper wheel has two disks');
+
+  // 16. Home, progress, solver
+  await to('home');
+  const f1 = await p.locator('[data-fact]').innerText();
+  await p.click('[data-fn]');
+  ok(f1 !== (await p.locator('[data-fact]').innerText()), 'home shows another fact on request');
+  ok(
+    await p.evaluate(() =>
+      CA.facts.every(f => CA.lessonById[f[1].replace('lesson-', '')] || !f[1].startsWith('lesson-')),
+    ),
+    'every fact links to a real lesson',
+  );
+  await to('progress');
+  ok((await p.locator('.heat i').count()) === 182, 'progress shows a 26-week calendar');
+  await to('solve');
+  await p.click('main [data-g]');
+  await p.waitForFunction(() => document.querySelector('details.why'), null, { timeout: 90000 });
+  ok(/Index of coincidence/.test(await p.locator('details.why').textContent()), 'the solver explains its choice');
+
   // 8. Saved progress from before these changes still loads
   await p.evaluate(() => {
     const old = {

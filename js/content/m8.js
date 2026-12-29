@@ -521,7 +521,9 @@ Public: a prime $p$ and a generator $g$.
 
 The picture with paint: mixing is easy, unmixing is hard. Both add their secret colour to a common one, exchange the mixtures, and add their own again.
 @watch
-Toy numbers. **Not secure.**
+First the idea, with paint:
+{{paint}}
+Then with numbers. Toy numbers. **Not secure.**
 {{dh}}
 @try
 {{dlog}}

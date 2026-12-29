@@ -25,6 +25,11 @@ const { chromium } = require('playwright'),
       ...CA.archive.map(a => 'file-' + a.id),
       ...CA.unsolved.map(a => 'unsolved-' + a.id),
       ...CA.PATHS.map(p => 'path-' + p.id),
+      ...CA.GAMES.map(g => 'games-' + g[0]),
+      'games-walk-sub',
+      'games-walk-vig',
+      'games-build',
+      'games-craft',
     ]);
     if (only) routes = routes.filter(r => only.test(r));
     routes = routes.filter((_, i) => i % parts === part);
@@ -91,6 +96,11 @@ const { chromium } = require('playwright'),
               ...CA.archive.map(a => 'file-' + a.id),
               ...CA.unsolved.map(a => 'unsolved-' + a.id),
               ...CA.PATHS.map(p => 'path-' + p.id),
+              ...CA.GAMES.map(g => 'games-' + g[0]),
+              'games-walk-sub',
+              'games-walk-vig',
+              'games-build',
+              'games-craft',
             ]);
           if (h && !window.__ok.has(h)) o.push('dead link #' + h);
         });

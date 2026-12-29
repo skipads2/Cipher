@@ -34,6 +34,53 @@
     }
   };
 
+  /* How the plan was chosen, in plain words: the same numbers the solver used. */
+  const why = r => {
+    const x = clean(r.input || ''),
+      n = x.length;
+    if (n < 12) return '';
+    const ic = CA.an.ic(x),
+      chi = CA.an.chi(CA.an.counts(x), n) / n,
+      noJ = !x.includes('J'),
+      pairs = n % 2 === 0 && noJ && !(x.match(/../g) || []).some(p => p[0] === p[1]),
+      rows = [
+        [
+          'Index of coincidence',
+          ic.toFixed(3),
+          ic > 0.055
+            ? 'Close to English (0.066): letters were moved, or each replaced by one other. Polyalphabetic ciphers are unlikely.'
+            : ic > 0.045
+              ? 'Between English and random: a polyalphabetic cipher with a short key, or a digraphic one such as Playfair.'
+              : 'Near random (0.038): a long key, many alphabets, or a modern cipher.',
+        ],
+        [
+          'Distance from English counts',
+          chi.toFixed(2),
+          chi < 0.5
+            ? 'The letters themselves are English letters: most likely a transposition, so the plan tries rearrangements first.'
+            : 'The letters have been renamed: some substitution is at work.',
+        ],
+        [
+          'Letters',
+          n,
+          n < 60
+            ? 'Short. Few attacks can be trusted below about 60 letters.'
+            : n < 200
+              ? 'Enough for most classical attacks.'
+              : 'Plenty.',
+        ],
+        ...(pairs
+          ? [
+              [
+                'Even length, no J, no doubled pair',
+                'yes',
+                'The fingerprint of Playfair, which drops J and splits doubled letters.',
+              ],
+            ]
+          : []),
+      ];
+    return `<details class="why"><summary>How it chose what to try</summary><table>${rows.map(r => `<tr><th>${r[0]}</th><td class="m">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="note">Learn to read these yourself in <a href="#lesson-recognise">Recognising cipher families</a> and <a href="#lesson-ic">The index of coincidence</a>.</p></details>`;
+  };
   w('auto', {
     init(el, arg) {
       const start = arg ? CA.solveUnlink(arg) : CA.store.s.tools.auto || Object.values(SAMPLES)[0];
@@ -65,6 +112,7 @@
                   : ''
               }`
             : '') +
+          why(r) +
           `<details ${fin ? '' : 'open'}><summary>What was tried (${r.log.length} of ${r.plan.length})</summary><ol class="steps">${r.log
             .map(
               e =>

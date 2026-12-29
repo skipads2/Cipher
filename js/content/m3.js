@@ -65,6 +65,8 @@ CODE is ‹-.-. --- -.. .›. Speed is measured with the word PARIS, exactly 50 
 @try
 Hold the key for dots and dashes. Experts never count: each letter becomes a rhythm.
 {{morsekey}}
+Receiving is the harder half. Learn it by ear, at full speed, two letters at a time:
+{{game:morse}}
 @break
 Because Morse is public, listeners identify *people* instead. Each operator’s timing, their **fist**, is as personal as handwriting. In the Second World War, British “Y” stations tracked German units by recognising their operators even when the text could not be read. This is traffic analysis.
 @world

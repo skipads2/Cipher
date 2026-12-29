@@ -83,7 +83,7 @@
         i++;
         while (i < L.length && !L[i].startsWith('~~~')) b.push(L[i++]);
         i++;
-        o.push('<pre><code>' + h(b.join('\n')) + '</code></pre>');
+        o.push('<pre tabindex="0"><code>' + h(b.join('\n')) + '</code></pre>');
         continue;
       }
       if (l.startsWith('$$')) {
@@ -271,7 +271,7 @@
     return `<div class="hb">${rows.map(r => `<div class="${r[3] ? 'hi' : ''}"><span>${r[0]}</span><i><b style="width:${Math.max(0.5, (r[1] / mx) * 100)}%"></b></i><span class="m">${r[2] ?? r[1]}</span></div>`).join('')}</div>`;
   };
   CA.grid = (g, hl = []) =>
-    `<div class="scroll">${g.title ? `<p class="note" style="margin-bottom:6px">${h(g.title)}</p>` : ''}<table class="g">${g.cols ? `<tr>${g.rows ? '<th></th>' : ''}${g.cols.map(c => `<th>${h(c)}</th>`).join('')}</tr>` : ''}${g.cells
+    `<div class="scroll">${g.title ? `<p class="note" style="margin-bottom:6px">${h(g.title)}</p>` : ''}<table class="g">${g.cols ? `<tr>${g.rows ? '<th><span class="sr">Row</span></th>' : ''}${g.cols.map(c => `<th>${h(c)}</th>`).join('')}</tr>` : ''}${g.cells
       .map(
         (r, i) =>
           `<tr>${g.rows ? `<th>${h(g.rows[i])}</th>` : ''}${r

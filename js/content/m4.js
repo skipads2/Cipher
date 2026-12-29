@@ -12,6 +12,8 @@ The disk is only as strong as the instructions for turning it. Turn it once per 
 {{alberti}}
 @try
 {{wheel}}
+Or make one to keep:
+{{craft}}
 @break
 The hardware never defeats the analyst. What matters is the period. With a five-letter keyword on the finest engraved brass, the attack is [[kasiski]] as usual. Captured disks help too, but by [[i-kerckhoffs|Kerckhoffs’s principle]] you should assume they are captured.
 @world

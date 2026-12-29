@@ -25,7 +25,7 @@
 
   const go = async () => {
     const id = location.hash.slice(1) || 'home',
-      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve|path|challenge)-(.+)$/);
+      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve|path|challenge|games)-(.+)$/);
     document.body.classList.remove('nav');
     $('#menu').setAttribute('aria-expanded', 'false');
     if (!CA.ready && !LIGHT.test(id)) {
@@ -48,6 +48,7 @@
       main().innerHTML = `<h1>This page failed to open</h1><p class="bad">${esc(e.message)}</p>`;
     }
     CA.mount(main());
+    if (m && m[1] === 'lesson' && CA.glossify) CA.glossify(main());
     CA.chrome();
     const t = $('main h1');
     document.title = id === 'home' || !t ? 'The Cipher Academy' : t.textContent + ' · The Cipher Academy';
@@ -113,6 +114,7 @@
     /* Shortcuts: ? lists them; g then a letter goes to a page; [ and ] step through lessons. */
     const GO = {
       h: 'home',
+      a: 'games',
       c: 'curriculum',
       p: 'paths',
       l: 'lab',

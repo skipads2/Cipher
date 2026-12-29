@@ -34,18 +34,37 @@
       (X
         ? `<p>Last result: <b class="${X.pass ? 'good' : 'bad'}">${X.score}% and ${X.ops} of 4 intercepts. ${X.pass ? 'Passed.' : 'Not yet.'}</b></p>`
         : '') +
-      '<button class="b p" id="xs">Begin</button><div id="xb"></div>';
-    $('#xs').onclick = () => {
-      $('#xs').hidden = true;
-      const Q = CA.modules.flatMap(m =>
-        CA.shuffle(
-          m.lessons.flatMap(l => l.quiz),
-          CA.rng(CA.fresh()),
-        ).slice(0, 2),
-      );
-      let i = 0,
-        ok = 0,
-        op = 0;
+      (S.s.examRun
+        ? `<p>An examination is in progress: ${S.s.examRun.i < 18 ? `question ${S.s.examRun.i + 1} of 18` : `intercept ${S.s.examRun.op + 1} of 4`}.</p><div class="row"><button class="b p" id="xc">Continue where you stopped</button><button class="b" id="xs">Start again</button></div>`
+        : '<button class="b p" id="xs">Begin</button>') +
+      '<div id="xb"></div>';
+    const byId = new Map(CA.lessonList.flatMap(l => l.quiz).map(x => [x.id, x]));
+    const begin = run => {
+      $$('#xs,#xc').forEach(b => (b.hidden = true));
+      $$('main > p').forEach(p => /in progress/.test(p.textContent) && p.remove());
+      run =
+        run ||
+        (S.s.examRun = {
+          q: CA.modules.flatMap(m =>
+            CA.shuffle(
+              m.lessons.flatMap(l => l.quiz),
+              CA.rng(CA.fresh()),
+            )
+              .slice(0, 2)
+              .map(x => x.id),
+          ),
+          i: 0,
+          ok: 0,
+          op: 0,
+          opsOk: 0,
+        });
+      S.save();
+      const Q = run.q.map(id => byId.get(id)).filter(Boolean),
+        keep = () => {
+          Object.assign(run, { i, ok, op, opsOk });
+          S.save();
+        };
+      let { i, ok, op, opsOk } = run;
       const B = $('#xb'),
         next = () => {
           if (i >= Q.length) return ops();
@@ -54,6 +73,7 @@
             CA.quizEl(Q[i], undefined, r => {
               ok += r;
               i++;
+              keep();
               const b = document.createElement('button');
               b.className = 'b p';
               b.textContent = 'Continue';
@@ -73,6 +93,7 @@
               got = 1;
               opsOk++;
               op++;
+              keep();
               ops();
             } else $('#xm').textContent = 'No.';
           };
@@ -80,6 +101,7 @@
             $('#xm').innerHTML = `It read: <b>${esc(o.ans[0])}</b> <button class="b s" id="xn">Continue</button>`;
             $('#xn').onclick = () => {
               op++;
+              keep();
               ops();
             };
           };
@@ -94,19 +116,21 @@
           );
           B.scrollIntoView();
         };
-      let opsOk = 0;
       const fin = () => {
         const sc = Math.round((ok / Q.length) * 100),
           pass = sc >= 70 && opsOk === 4,
           was = S.s.exam && S.s.exam.pass;
         S.s.exam = { score: sc, ops: opsOk, pass: pass || was, t: Date.now() };
+        delete S.s.examRun;
         S.save();
         if (pass && !was) S.xp(600, 'Final examination');
         else S.check();
         B.innerHTML = `<div class="doc"><span class="stamp">${pass ? 'Commissioned' : 'Returned for training'}</span><h2>${sc}% on the questions, ${opsOk} of 4 intercepts</h2>${md(pass ? CA.examEnd : 'The questions you missed are in your [[mistakes|mistake log]]. Work through them in [[revision]] and sit again whenever you like.')}<p><button class="b" id="xr">Sit it again</button></p></div>`;
         $('#xr').onclick = R.exam;
       };
-      next();
+      i < Q.length ? next() : ops();
     };
+    $('#xs').onclick = () => begin();
+    if ($('#xc')) $('#xc').onclick = () => begin(S.s.examRun);
   };
 })();

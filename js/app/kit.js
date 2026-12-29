@@ -7,6 +7,8 @@
     words = s => s.split(' ');
   CA.PAGES = [
     ['curriculum', 'Curriculum', 'modules lessons course'],
+    ['paths', 'Guided paths', 'course route beginner order'],
+    ['placement', 'Placement test', 'level start where begin'],
     ['campaign', 'Training campaign', 'missions levels cadet'],
     ['escape', 'Escape room', 'cases puzzles story'],
     ['daily', 'Daily cipher', 'challenge today'],
@@ -120,7 +122,7 @@
     ['xor', 'XOR bench', 'xor hex keystream two-time pad', 'xor'],
   ];
   const GROUP = [
-    ['Study', ['curriculum', 'campaign', 'escape', 'daily']],
+    ['Study', ['curriculum', 'paths', 'campaign', 'escape', 'daily']],
     ['Instruments', ['solve', 'lab', 'workbench', 'enigma', 'attacks', 'agents', 'console', 'generator', 'identify']],
     ['Records', ['archive', 'unsolved', 'timeline', 'evolution', 'glossary', 'formulas', 'reference', 'compare']],
     ['Your desk', ['progress', 'notebook', 'mistakes', 'revision', 'exam', 'preferences']],
@@ -146,6 +148,7 @@
       act = a =>
         c === a ||
         (a === 'curriculum' && /^(lesson|module)-/.test(c)) ||
+        (a === 'paths' && (c.startsWith('path-') || c === 'placement')) ||
         (a === 'campaign' && c.startsWith('mission-')) ||
         (a === 'escape' && c.startsWith('case-')) ||
         (a === 'archive' && c.startsWith('file-')) ||
@@ -155,7 +158,7 @@
       curriculum: `${CA.lessonList.filter(l => done(l.id)).length}/${CA.lessonList.length}`,
       campaign: `${CA.missions.filter(m => (S.s.missions[m.n] || {}).solved).length}/${CA.missions.length}`,
       revision: due().length || '',
-      mistakes: S.s.mistakes.length || '',
+      mistakes: S.s.mistakes.filter(m => !m.fixed).length || '',
     };
     const ca = $('#nav a:focus') && document.activeElement.getAttribute('href');
     $('#nav').innerHTML =

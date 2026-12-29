@@ -148,16 +148,18 @@
     d();
   };
   R.mistakes = () => {
-    const M = S.s.mistakes;
+    const M = S.s.mistakes,
+      open = M.filter(m => !m.fixed),
+      fixed = M.filter(m => m.fixed),
+      row = m =>
+        `<div class="mk${m.fixed ? ' fixed' : ''}"><p style="margin:0"><b>${inl(m.q)}</b></p><p style="margin:4px 0">You said: ${inl(String(m.given))}. Answer: <b>${inl(m.right)}</b>.</p><small>${new Date(m.t).toLocaleDateString('en')}${m.fixed ? ` · answered correctly on ${new Date(m.fixed).toLocaleDateString('en')}` : ''} · <a href="#lesson-${m.lesson}">${(CA.lessonById[m.lesson] || {}).title || ''}</a></small></div>`;
     main().innerHTML =
-      head('Mistake log', 'The most useful page you own. Each entry returns in revision until you get it right.') +
+      head(
+        'Mistake log',
+        'The most useful page you own. A mistake stays open until you answer the same question correctly, in revision or in its lesson.',
+      ) +
       (M.length
-        ? `<div class="doc">${M.slice(0, 80)
-            .map(
-              m =>
-                `<div style="border-bottom:1px solid #cdbf9c;padding:12px 0"><p style="margin:0"><b>${inl(m.q)}</b></p><p style="margin:4px 0">You said: ${inl(String(m.given))}. Answer: <b>${inl(m.right)}</b>.</p><small>${new Date(m.t).toLocaleDateString('en')} · <a href="#lesson-${m.lesson}">${(CA.lessonById[m.lesson] || {}).title || ''}</a></small></div>`,
-            )
-            .join('')}<p style="margin-top:20px"><a class="b p" href="#revision">Revise these</a></p></div>`
+        ? `<div class="doc"><h2 style="margin-top:0">Open: ${open.length}</h2>${open.slice(0, 80).map(row).join('') || '<p>None. Every mistake has since been put right.</p>'}${open.length ? '<p style="margin-top:20px"><a class="b p" href="#revision">Revise these now</a></p>' : ''}${fixed.length ? `<details><summary>Corrected: ${fixed.length}</summary>${fixed.slice(0, 80).map(row).join('')}</details>` : ''}</div>`
         : '<p>Nothing here yet.</p>');
   };
   R.revision = () => {
@@ -168,7 +170,9 @@
       ) +
       '<div class="tabs"><button class="b s on" data-r="q">Due questions</button><button class="b s" data-r="g">Glossary cards</button></div><div id="rv"></div>';
     const q = () => {
-        const D = due();
+        const byId = new Map(CA.lessonList.flatMap(l => l.quiz).map(x => [x.id, x])),
+          wrong = [...new Set(S.s.mistakes.filter(m => !m.fixed).map(m => m.id))].map(i => byId.get(i)).filter(Boolean),
+          D = [...new Set([...wrong, ...due()])];
         if (!D.length) {
           const seen = CA.lessonList.flatMap(l => l.quiz).filter(x => S.s.quiz[x.id]);
           $('#rv').innerHTML =
@@ -176,7 +180,8 @@
           if (seen.length) card(seen[Math.floor(Math.random() * seen.length)]);
           return;
         }
-        $('#rv').innerHTML = `<p>${D.length} due.</p>`;
+        $('#rv').innerHTML =
+          `<p>${D.length} to review${wrong.length ? `, ${wrong.length} of them open mistakes` : ''}.</p>`;
         card(D[0]);
       },
       card = x => {

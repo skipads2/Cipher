@@ -4,7 +4,7 @@
     CA.kit;
   /* Heavy files (language model, KaTeX, most instruments, reference texts) are listed in index.html as
      <script type="later">. They load in order once the first page is drawn. Pages in LIGHT do not wait for them. */
-  const LIGHT = /^(home|curriculum|campaign|module-.+)$/;
+  const LIGHT = /^(home|curriculum|campaign|paths|path-.+|module-.+)$/;
   let later;
   const loadLater = (CA.loadLater = () =>
     (later ??= Promise.all(
@@ -25,7 +25,7 @@
 
   const go = async () => {
     const id = location.hash.slice(1) || 'home',
-      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve)-(.+)$/);
+      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve|path)-(.+)$/);
     document.body.classList.remove('nav');
     $('#menu').setAttribute('aria-expanded', 'false');
     if (!CA.ready && !LIGHT.test(id)) {

@@ -97,6 +97,7 @@
         s.right++;
         q.ok = true;
         q.box = Math.min(5, q.box + 1);
+        s.mistakes.forEach(x => x.id === id && !x.fixed && (x.fixed = Date.now()));
       } else {
         q.box = 0;
         s.mistakes.unshift({ id, t: Date.now(), ...m });
@@ -170,6 +171,6 @@
       save();
     },
   });
-  const done = () => Object.values(s.lessons).filter(l => l.done).length,
+  const done = () => Object.values(s.lessons).filter(l => l.done && !l.known).length,
     mis = () => Object.values(s.missions).filter(m => m.solved).length;
 })();

@@ -1430,3 +1430,27 @@ details > summary {
 .steps li.wait {
   opacity: 0.55;
 }
+.mk {
+  border-bottom: 1px solid #cdbf9c;
+  padding: 12px 0;
+}
+.mk.fixed {
+  opacity: 0.7;
+}
+.list a.now {
+  box-shadow: inset 4px 0 var(--gold);
+  background: var(--navy2);
+}
+.card .row {
+  margin-top: 12px;
+}
+.card .b {
+  color: var(--ink);
+  border-color: #9c8251;
+}
+.card .b.p {
+  color: #1c1508;
+}
+.card .b.on {
+  color: #fff;
+}

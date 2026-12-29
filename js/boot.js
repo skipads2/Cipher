@@ -10,6 +10,7 @@
   CA.work = (name, args, onProgress) => {
     let worker, stop;
     const promise = new Promise((resolve, reject) => {
+      const here = () => setTimeout(() => { try { resolve(CA.jobs[name](args, onProgress || (() => {}))); } catch (x) { reject(x); } }, 30);
       stop = () => { worker && worker.terminate(); reject(new Error('stopped')); };
       try {
         if (!url) url = URL.createObjectURL(new Blob([
@@ -18,14 +19,13 @@
         ], { type: 'text/javascript' }));
         worker = new Worker(url);
       } catch (e) {               // no workers available: run on the page instead
-        setTimeout(() => { try { resolve(CA.jobs[name](args, onProgress || (() => {}))); } catch (x) { reject(x); } }, 30);
-        return;
+        here(); return;
       }
       worker.onmessage = e => {
         if ('p' in e.data) return onProgress && onProgress(e.data.p);
         worker.terminate(); 'e' in e.data ? reject(new Error(e.data.e)) : resolve(e.data.r);
       };
-      worker.onerror = e => { worker.terminate(); reject(new Error(e.message || 'worker failed')); };
+      worker.onerror = () => { worker.terminate(); here(); };   // blocked by a host policy: same fallback
       worker.postMessage({ name, args, data: { quad: CA.data.quad, words: CA.data.words } });
     });
     return { promise, stop };

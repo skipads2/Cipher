@@ -125,7 +125,7 @@ A small value means a good fit. To break a Caesar cipher by machine, compute $\c
 @break
 ~~~
 const c = CA.enc("caesar", "FREQUENCY ANALYSIS NEEDS A LITTLE TEXT", {shift: 9});
-for (let k = 0; k < 26; k++) print(k, CA.an.chi(CA.dec("caesar", c, {shift: k})).toFixed(1));
+CA.an.caesar(c).sort((a, b) => a.chi - b.chi).slice(0, 5).forEach(r => print(r.shift, r.chi.toFixed(1), r.text));
 ~~~
 **It succeeds** on monoalphabetic ciphers and on single columns of a Vigenère. **It fails** for flat ciphers and struggles below 50 letters. The random error of a count $n$ is about $\sqrt{n}$, so in 100 letters E could show anywhere from 9 to 16.
 @world

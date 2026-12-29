@@ -1659,3 +1659,86 @@ details.eset small {
   font-weight: 500;
   margin-left: 8px;
 }
+
+/* Lab index cards */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.tool {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 12px 14px;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--txt);
+  min-height: 84px;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.tool b {
+  font: 600 18px/1.2 var(--ui);
+  color: var(--gold);
+}
+.tool span {
+  font: 14.5px/1.35 var(--mono);
+  color: var(--txt2);
+  overflow-wrap: anywhere;
+}
+.tool:hover,
+.tool:focus-visible {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.tool[hidden],
+section.blk[hidden] {
+  display: none;
+}
+/* checkboxes and shortcuts */
+label.chk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font: 500 16.5px var(--ui);
+  color: var(--txt2);
+  cursor: pointer;
+}
+label.chk input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--em);
+}
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  font: 600 14px var(--mono);
+  text-align: center;
+  background: var(--navy2);
+  color: var(--hi);
+}
+#keys {
+  max-width: 460px;
+  width: calc(100% - 32px);
+  background: var(--navy);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px;
+}
+#keys::backdrop {
+  background: #050912cc;
+}
+#keys td {
+  padding: 5px 14px 5px 0;
+  border: 0;
+}

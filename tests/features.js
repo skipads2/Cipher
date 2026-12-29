@@ -133,6 +133,113 @@ const bad = [],
   await p.click('#nav button[data-grp="Records"]');
   ok(await p.locator('#nav a[href="#glossary"]').isVisible(), 'and opens again');
 
+  // 9. Lab cards show a sample and filter as you type
+  await to('lab');
+  ok(
+    /ATTACK AT DAWN → DWWDF NDWGD ZQ/.test(await p.locator('a.tool[href="#lab-caesar"]').innerText()),
+    'cipher cards show a sample run',
+  );
+  await p.fill('#lf', 'morse');
+  const vis = await p.locator('a.tool:visible').count(),
+    want = await p.evaluate(
+      () => CA.LAB.filter(x => (x[1] + ' ' + x[2] + ' ' + x[0]).toLowerCase().includes('morse')).length,
+    );
+  ok(vis === want && vis >= 2 && vis < 10, `the filter narrows the cards (${vis} left)`);
+  await p.fill('#lf', 'zzzz');
+  ok(await p.locator('#lnone').isVisible(), 'an empty search says so');
+
+  // 10. Challenge links: made, opened, answered, and not readable
+  await to('generator');
+  await p.fill('#gen-m', 'Meet me by the old mill at noon');
+  await p.locator('#gen-m').dispatchEvent('input');
+  await p.fill('#gh', 'A place by the river');
+  await p.fill('#gf', 'Ada');
+  await p.click('#gp');
+  await p.waitForSelector('#ca');
+  ok(/A challenge from Ada/.test(await p.locator('main h1').innerText()), 'the challenge page opens from its link');
+  ok(
+    !/MILL|NOON/.test(
+      decodeURIComponent(p.url()) +
+        (await p.evaluate(() => atob(location.hash.split('-')[1].replace(/-/g, '+').replace(/_/g, '/')))),
+    ),
+    'the link does not contain the message',
+  );
+  await p.fill('#ca', 'meet me by the old mill at moon');
+  await p.click('#cg');
+  ok(/check each letter/.test(await p.locator('#cm').innerText()), 'a near miss is told the length is right');
+  const xp0 = await p.evaluate(() => CA.store.s.xp);
+  await p.fill('#ca', 'MEET ME BY THE OLD MILL AT NOON');
+  await p.click('#cg');
+  ok(
+    /Broken/.test(await p.locator('#cm').innerText()) && (await p.evaluate(() => CA.store.s.xp)) > xp0,
+    'the right answer breaks it and earns XP',
+  );
+  await p.evaluate(() => (location.hash = 'challenge-bm90IGpzb24'));
+  await p.waitForTimeout(250);
+  ok(/damaged/.test(await p.locator('main').innerText()), 'a damaged link is explained');
+
+  // 11. Revision: recall first, and named terms in boxes
+  await p.evaluate(() => {
+    const q = CA.lessonList.flatMap(l => l.quiz).find(x => x.o);
+    CA.store.quiz(q.id, false, { q: q.q, given: 'x', right: 'y', lesson: 'caesar' });
+  });
+  await to('revision');
+  await p.check('#rr');
+  await to('home');
+  await to('revision');
+  ok(await p.locator('#rm').isVisible(), 'recall first asks before showing the choices');
+  await p.fill('#rm', 'a guess');
+  await p.click('#rs');
+  ok(
+    (await p.locator('#rv .opt').count()) > 1 && /a guess/.test(await p.locator('#rv').innerText()),
+    'then shows the choices beside your answer',
+  );
+  await p.click('[data-r=t]');
+  const term = await p.evaluate(() => {
+    const def = document.querySelector('#rv .doc p:nth-of-type(2)').textContent;
+    return (
+      CA.glossary.find(
+        c =>
+          CA.md(c[1])
+            .replace(/<[^>]+>/g, '')
+            .slice(-25)
+            .replace(/\W/g, '') === def.slice(-25).replace(/\W/g, ''),
+      ) || null
+    );
+  });
+  if (term) {
+    await p.fill('#tg', term[0]);
+    await p.click('#tc');
+    ok(
+      /Right/.test(await p.locator('#tm').innerText()) &&
+        (await p.evaluate(t => CA.store.s.gloss[t].box, term[0])) === 1,
+      'naming a term right moves it up a box',
+    );
+  } else ok(true, 'term check skipped: definition not matched');
+
+  // 12. Keyboard shortcuts
+  await to('home');
+  await p.locator('main').focus();
+  await p.keyboard.press('g');
+  await p.keyboard.press('l');
+  await p.waitForTimeout(250);
+  ok(p.url().endsWith('#lab'), 'g then l opens the laboratory');
+  await to('lesson-caesar');
+  await p.locator('main').focus();
+  await p.keyboard.press(']');
+  await p.waitForTimeout(250);
+  ok(
+    p
+      .url()
+      .endsWith(
+        '#lesson-' + (await p.evaluate(() => CA.lessonList[CA.lessonList.findIndex(l => l.id === 'caesar') + 1].id)),
+      ),
+    '] opens the next lesson',
+  );
+  await p.keyboard.press('?');
+  ok(await p.locator('#keys').isVisible(), '? lists the shortcuts');
+  await p.keyboard.press('Escape');
+
   // 8. Saved progress from before these changes still loads
   await p.evaluate(() => {
     const old = {

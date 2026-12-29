@@ -7,7 +7,7 @@ module.exports = (...extra) => {
   const core = [
     'js/boot.js',
     'js/data/language.js',
-    ...['ciphers', 'encodings', 'analysis', 'machines', 'modern']
+    ...['ciphers', 'encodings', 'analysis', 'machines', 'modern', 'attacks']
       .map(f => `js/core/${f}.js`)
       .filter(f => fs.existsSync(path.join(root, f))),
   ];

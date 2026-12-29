@@ -12,18 +12,19 @@ Progress, notes and bookmarks are stored in the browser. _Your record_ exports a
 
 ## What is inside
 
-| Part            | Contents                                                                                                                                                                           |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Curriculum      | 9 modules, 189 lessons, each with the same ten sections; 67 central lessons also have an in-depth derivation                                                                       |
-| Guided study    | placement test, six guided paths across the modules, a home page that always names the next lesson                                                                                 |
-| Solve it for me | paste any ciphertext: it strips encodings, reads the statistics and runs the likely attacks, with a verdict that respects the unicity distance; ciphertexts can be shared as links |
-| Laboratory      | 83 instruments: ciphers, encodings, solvers and breakers, modern toy systems                                                                                                       |
-| Machines        | Enigma with animated signal path, Bombe, Lorenz, Hagelin, Purple, SIGABA                                                                                                           |
-| Campaign        | 40 missions in five levels                                                                                                                                                         |
-| Escape room     | 5 cases, each with 5 linked locks                                                                                                                                                  |
-| Archive         | 17 historical files and 10 unsolved mysteries                                                                                                                                      |
-| Desk            | progress, spaced revision, a mistake log whose entries close when answered correctly, notebook, glossary, formula sheet, a final examination that can be resumed                   |
-| Appearance      | night and daylight themes, four text sizes, reduced motion, foldable navigation, print styles                                                                                      |
+| Part            | Contents                                                                                                                                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Curriculum      | 9 modules, 189 lessons, each with the same ten sections; 67 central lessons also have an in-depth derivation                                                                                                                  |
+| Guided study    | placement test, six guided paths across the modules, a home page that always names the next lesson                                                                                                                            |
+| Solve it for me | paste any ciphertext: it strips encodings, reads the statistics and runs the likely attacks, with a verdict that respects the unicity distance; ciphertexts can be shared as links                                            |
+| Challenges      | encipher a message and send it as a link; the link carries only a SHA-256 fingerprint of the answer, so your friend has to break it                                                                                           |
+| Laboratory      | 83 instruments: ciphers, encodings, solvers and breakers, modern toy systems; each card shows a sample, and the index filters as you type                                                                                     |
+| Machines        | Enigma with animated signal path, Bombe, Lorenz, Hagelin, Purple, SIGABA                                                                                                                                                      |
+| Campaign        | 40 missions in five levels                                                                                                                                                                                                    |
+| Escape room     | 5 cases, each with 5 linked locks                                                                                                                                                                                             |
+| Archive         | 17 historical files and 10 unsolved mysteries                                                                                                                                                                                 |
+| Desk            | progress, spaced revision with a recall-first mode and glossary terms in Leitner boxes, a mistake log whose entries close when answered correctly, notebook, glossary, formula sheet, a final examination that can be resumed |
+| Appearance      | night and daylight themes, four text sizes, reduced motion, foldable navigation, print styles, keyboard shortcuts (press `?`)                                                                                                 |
 
 ## Layout
 
@@ -51,7 +52,8 @@ Progress lives in `localStorage` under `cipher-academy-v1`. New fields are optio
     node tests/site.js             # every page at two widths (needs Playwright)
     node tests/play.js             # solves the whole campaign, all cases and the exam in a browser
     node tests/offline.js          # installs, cuts the connection, opens a lesson
-    node tests/features.js         # solver and links, placement, paths, mistakes, exam resume, appearance, old records
+    node tests/features.js         # solver and links, placement, paths, mistakes, exam resume, appearance,
+                                   # lab cards, challenge links, revision recall, shortcuts, old records
 
 GitHub Actions runs all of them on every push (`.github/workflows/tests.yml`). When main passes, `.github/workflows/pages.yml` publishes the site to GitHub Pages; switch Pages on once under _Settings → Pages → Source: GitHub Actions_.
 

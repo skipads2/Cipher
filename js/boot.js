@@ -1,0 +1,33 @@
+/* THE CIPHER ACADEMY: namespace and module loader.
+   Everything in js/core is registered through CA.mod(fn). The functions are pure (no DOM),
+   so the same source can run in the page, in a Web Worker (CA.work) and in Node (tests). */
+(function (g) {
+  const CA = g.CA = { data: {}, mods: [], jobs: {} };
+  CA.mod = f => { CA.mods.push(f); f(CA); };
+
+  /* Run CA.jobs[name](args, progress) in a worker assembled from the registered modules. No eval, works from file://. */
+  let url = null;
+  CA.work = (name, args, onProgress) => {
+    let worker, stop;
+    const promise = new Promise((resolve, reject) => {
+      stop = () => { worker && worker.terminate(); reject(new Error('stopped')); };
+      try {
+        if (!url) url = URL.createObjectURL(new Blob([
+          'const CA={data:{},jobs:{}};\n' + CA.mods.map(f => '(' + f + ')(CA);').join('\n') +
+          '\nonmessage=e=>{const d=e.data;Object.assign(CA.data,d.data);try{postMessage({r:CA.jobs[d.name](d.args,p=>postMessage({p}))})}catch(x){postMessage({e:x.message})}}'
+        ], { type: 'text/javascript' }));
+        worker = new Worker(url);
+      } catch (e) {               // no workers available: run on the page instead
+        setTimeout(() => { try { resolve(CA.jobs[name](args, onProgress || (() => {}))); } catch (x) { reject(x); } }, 30);
+        return;
+      }
+      worker.onmessage = e => {
+        if ('p' in e.data) return onProgress && onProgress(e.data.p);
+        worker.terminate(); 'e' in e.data ? reject(new Error(e.data.e)) : resolve(e.data.r);
+      };
+      worker.onerror = e => { worker.terminate(); reject(new Error(e.message || 'worker failed')); };
+      worker.postMessage({ name, args, data: { quad: CA.data.quad, words: CA.data.words } });
+    });
+    return { promise, stop };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

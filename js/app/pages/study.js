@@ -31,6 +31,7 @@
         'Curriculum',
         `${CA.lessonList.length} lessons in nine modules. Start at the beginning, or filter for what you need: lessons link to their prerequisites.`,
       ) +
+      '<h2 class="sr">Modules</h2>' +
       modCards() +
       `<section class="blk"><h2>Find a lesson</h2><div class="row" style="margin-bottom:14px"><label class="f"><span>Text</span><input type="search" id="lf"></label><label class="f"><span>Topic</span><select id="lt"><option value="">All topics</option>${tags.map(t => `<option>${t}</option>`).join('')}</select></label><label class="f"><span>Status</span><select id="ls"><option value="">Any</option><option value="0">Not finished</option><option value="1">Finished</option><option value="2">Bookmarked</option></select></label></div><div id="ll"></div></section>`;
     const go = () => {

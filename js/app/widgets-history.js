@@ -114,7 +114,7 @@
       return (
         CA.out(c, 'ct') +
         CA.out(p) +
-        `<h4>What the sculptor’s clues imply</h4><p>Letters 22 to 34 read EASTNORTHEAST and 64 to 74 read BERLINCLOCK. If K4 were an ordinary Vigenère, the key at those places would be:</p><div class="scroll"><table><tr><th>Alphabet</th><th>Under EASTNORTHEAST</th><th>Under BERLINCLOCK</th><th>Repeating key lengths up to 26 that fit</th></tr>${[
+        `<h2 class="h4">What the sculptor’s clues imply</h2><p>Letters 22 to 34 read EASTNORTHEAST and 64 to 74 read BERLINCLOCK. If K4 were an ordinary Vigenère, the key at those places would be:</p><div class="scroll"><table><tr><th>Alphabet</th><th>Under EASTNORTHEAST</th><th>Under BERLINCLOCK</th><th>Repeating key lengths up to 26 that fit</th></tr>${[
           ['A to Z', AZ],
           ['KRYPTOS…', KA],
         ]

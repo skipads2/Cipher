@@ -204,7 +204,7 @@
           note = typeof d.note === 'function' ? d.note(arg) : d.note,
           F = typeof d.fields === 'function' ? d.fields(arg) : d.fields;
         el.innerHTML =
-          (ttl ? `<h4>${ttl}</h4>` : '') +
+          (ttl ? `<h2 class="h4">${ttl}</h2>` : '') +
           (note ? `<p class="note">${inl(note)}</p>` : '') +
           (F ? `<div class="row">${CA.fields(F, id)}</div>` : '') +
           (d.buttons

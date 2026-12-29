@@ -37,7 +37,7 @@
   w('auto', {
     init(el, arg) {
       const start = arg ? CA.solveUnlink(arg) : CA.store.s.tools.auto || Object.values(SAMPLES)[0];
-      el.innerHTML = `<header><h4>Solve it for me</h4></header><p class="note">Paste anything: an encoding, a classical cipher, or both. The solver strips encodings first, looks at the statistics, then runs the attacks most likely to work, cheapest first. It works on English plaintext.</p><label class="f w"><span>Ciphertext</span><textarea data-t rows="5" spellcheck="false">${h(start)}</textarea></label><div class="row"><button class="b p" data-g>Solve</button><button class="b" data-x disabled>Stop</button><button class="b s" data-l>Copy a link to this ciphertext</button><label class="f"><span>Or try</span><select data-s><option value="">a sample…</option>${Object.keys(
+      el.innerHTML = `<header><h2 class="h4">Solve it for me</h2></header><p class="note">Paste anything: an encoding, a classical cipher, or both. The solver strips encodings first, looks at the statistics, then runs the attacks most likely to work, cheapest first. It works on English plaintext.</p><label class="f w"><span>Ciphertext</span><textarea data-t rows="5" spellcheck="false">${h(start)}</textarea></label><div class="row"><button class="b p" data-g>Solve</button><button class="b" data-x disabled>Stop</button><button class="b s" data-l>Copy a link to this ciphertext</button><label class="f"><span>Or try</span><select data-s><option value="">a sample…</option>${Object.keys(
         SAMPLES,
       )
         .map(k => `<option>${h(k)}</option>`)

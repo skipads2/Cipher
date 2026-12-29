@@ -56,7 +56,7 @@
     run: v => {
       const r = an.caesar(v.t),
         b = r.reduce((a, x) => (x.score > a.score ? x : a));
-      return `<div class="scroll" style="max-height:360px"><table><tr><th>Shift</th><th>Reading</th><th>Score</th></tr>${r.map(x => `<tr class="${x === b ? 'hit' : ''}"><td>${x.shift}</td><td class="m">${h(x.text)}</td><td>${x.score.toFixed(2)}</td></tr>`).join('')}</table></div><p class="note">The computer cannot read. It adds up how common each run of four letters is in English and keeps the highest total.</p>`;
+      return `<div class="scroll" style="max-height:360px" tabindex="0" role="region" aria-label="All 25 shifts"><table><tr><th>Shift</th><th>Reading</th><th>Score</th></tr>${r.map(x => `<tr class="${x === b ? 'hit' : ''}"><td>${x.shift}</td><td class="m">${h(x.text)}</td><td>${x.score.toFixed(2)}</td></tr>`).join('')}</table></div><p class="note">The computer cannot read. It adds up how common each run of four letters is in English and keeps the highest total.</p>`;
     },
   });
   w('ident', {

@@ -75,16 +75,16 @@
         stat('Streak', S.streak() + ' d'),
         stat('Time', mins < 60 ? mins + ' min' : (mins / 60).toFixed(1) + ' h'),
       ) +
-      `<div class="app"><h4>Minutes a day, last four weeks</h4>${CA.bars(
+      `<div class="app"><h2 class="h4">Minutes a day, last four weeks</h2>${CA.bars(
         days.map(d => Math.round(s.days[d] || 0)),
         days.map((d, i) => (i % 7 === 6 || !i ? d.slice(5) : '')),
         { h: 110, fmt: x => x + ' min', alt: 'Study minutes per day' },
-      )}</div><div class="two"><div class="app"><h4>Modules</h4>${CA.hb(
+      )}</div><div class="two"><div class="app"><h2 class="h4">Modules</h2>${CA.hb(
         CA.modules
           .map(m => [`${m.n}. ${m.title}`, mdone(m), `${mdone(m)}/${m.lessons.length}`])
           .map((r, i) => [r[0], r[1] / CA.modules[i].lessons.length, r[2]]),
         { max: 1 },
-      )}</div><div class="app"><h4>Cipher families</h4>${CA.hb(
+      )}</div><div class="app"><h2 class="h4">Cipher families</h2>${CA.hb(
         FAM.map(([n, l]) => {
           const k = l.filter(x => CA.lessonById[x]),
             d = k.filter(done).length;
@@ -223,7 +223,23 @@
         'Your record',
         'Progress is stored only in this browser. Copy the record to move it to another device or keep a backup.',
       ) +
-      `${CA.noStore ? '<p class="warn">This browser is blocking storage, so progress will be lost when you close the page.</p>' : ''}<div class="app"><label class="f w"><span>Record (copy to save; paste to restore)</span><textarea id="rx" rows="7" spellcheck="false">${esc(JSON.stringify(S.s))}</textarea></label><div class="row"><button class="b p s" id="rc">Copy</button><button class="b s" id="ri">Restore from the box</button><button class="b s" id="rd">Erase all progress</button></div><p id="rm" aria-live="polite"></p></div>`;
+      `<section class="app"><h2 class="h4">Appearance</h2><div class="row"><label class="f"><span>Colours</span><select id="pt"><option value="night">Night (navy)</option><option value="day">Daylight (paper)</option><option value="auto">Follow this device</option></select></label><label class="f"><span>Text size</span><select id="pz"><option value="s">Smaller</option><option value="m">Normal</option><option value="l">Larger</option><option value="xl">Largest</option></select></label><label class="f"><span>Motion</span><select id="pm"><option value="">Follow this device</option><option value="less">Less animation</option></select></label></div></section>${CA.noStore ? '<p class="warn">This browser is blocking storage, so progress will be lost when you close the page.</p>' : ''}<div class="app"><label class="f w"><span>Record (copy to save; paste to restore)</span><textarea id="rx" rows="7" spellcheck="false">${esc(JSON.stringify(S.s))}</textarea></label><div class="row"><button class="b p s" id="rc">Copy</button><button class="b s" id="ri">Restore from the box</button><button class="b s" id="rd">Erase all progress</button></div><p id="rm" aria-live="polite"></p></div>`;
+    const ui = (S.s.ui = S.s.ui || {});
+    [
+      ['#pt', 'theme', 'night'],
+      ['#pz', 'size', 'm'],
+      ['#pm', 'motion', ''],
+    ].forEach(([sel, k, d]) => {
+      const el = $(sel);
+      el.value = ui[k] || d;
+      el.onchange = () => {
+        ui[k] = el.value;
+        S.save();
+        CA.look(ui);
+        document.documentElement.dataset.motion = ui.motion || '';
+        $('#rx').value = JSON.stringify(S.s);
+      };
+    });
     $('#rc').onclick = e => CA.copy($('#rx').value, e.target);
     $('#ri').onclick = () => {
       try {

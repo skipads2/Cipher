@@ -149,7 +149,7 @@
         'Cryptographic escape room',
         'Each case is a chain of locked documents. The answer to one is evidence for the next. Everything you need has been taught in the curriculum, and every case can be solved from what is on the page.',
       ) +
-      `<div class="cards">${CA.cases
+      `<h2 class="sr">Cases</h2><div class="cards">${CA.cases
         .map(c => {
           const s = S.s.escape[c.id] || { step: 0 };
           return `<a class="card ${s.done ? 'done' : ''}" href="#case-${c.id}">${s.done ? '<span class="stamp">Closed</span>' : ''}<h3>${c.title}</h3><p>${c.blurb}</p><span class="k"><span>${c.diff}</span><span>${s.done ? 'Closed' : `${s.step} of ${c.steps.length} opened`}</span></span></a>`;

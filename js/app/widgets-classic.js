@@ -41,7 +41,7 @@
     init(el, id, self) {
       const c = CA.ciphers[id];
       let mode = 'enc';
-      el.innerHTML = `<header><h4>${c.name} bench</h4><div class="row c"><button class="b s on" data-m="enc">Encrypt</button><button class="b s" data-m="dec">Decrypt</button></div></header><label class="f w"><span>Message</span><textarea data-t rows="2" spellcheck="false">${h(c.sample)}</textarea></label>${c.keys.length ? `<div class="row">${CA.fields(c.keys.map(keyField), self.id)}</div>` : ''}<div class="out big" data-o aria-live="polite"></div><div class="row"><button class="b s" data-sw>Use result as input</button><button class="b s" data-cp>Copy result</button></div><div data-tr></div><div data-pl></div>`;
+      el.innerHTML = `<header><h2 class="h4">${c.name} bench</h2><div class="row c"><button class="b s on" data-m="enc">Encrypt</button><button class="b s" data-m="dec">Decrypt</button></div></header><label class="f w"><span>Message</span><textarea data-t rows="2" spellcheck="false">${h(c.sample)}</textarea></label>${c.keys.length ? `<div class="row">${CA.fields(c.keys.map(keyField), self.id)}</div>` : ''}<div class="out big" data-o aria-live="polite"></div><div class="row"><button class="b s" data-sw>Use result as input</button><button class="b s" data-cp>Copy result</button></div><div data-tr></div><div data-pl></div>`;
       const T = $('[data-t]', el),
         O = $('[data-o]', el);
       let last = '';
@@ -115,7 +115,7 @@
           music: 'Bach',
           unicode: 'Aé€🔑',
         };
-      el.innerHTML = `<h4>${c.name} converter</h4><div class="two"><label class="f w"><span>Text</span><textarea data-a rows="3" spellcheck="false">${ex[id] || 'Hello, world'}</textarea></label><label class="f w"><span>${c.name}</span><textarea data-c rows="3" spellcheck="false"></textarea></label></div><p class="note" data-e>Type in either box. There is no key: anyone who knows the convention can reverse it.</p>`;
+      el.innerHTML = `<h2 class="h4">${c.name} converter</h2><div class="two"><label class="f w"><span>Text</span><textarea data-a rows="3" spellcheck="false">${ex[id] || 'Hello, world'}</textarea></label><label class="f w"><span>${c.name}</span><textarea data-c rows="3" spellcheck="false"></textarea></label></div><p class="note" data-e>Type in either box. There is no key: anyone who knows the convention can reverse it.</p>`;
       const a = $('[data-a]', el),
         b = $('[data-c]', el),
         e = $('[data-e]', el);
@@ -169,7 +169,7 @@
       let wrong;
       const back = CA.unb64(c);
       const w2 = CA.chachaXor(back, CA.hash.sha256(CA.utf8('WRONG')), n);
-      return `<div class="two"><div><h4>Encoding (Base64)</h4>${out(CA.b64(b))}<p class="note">Reversed by anyone, no secret needed: <b>${h(CA.from8(CA.unb64(CA.b64(b))))}</b></p></div><div><h4>Encryption (ChaCha20)</h4>${out(c)}<p class="note">With the key: <b>${h(CA.from8(CA.chachaXor(back, k, n)))}</b><br>With the wrong key: <span class="m">${h(CA.hex(w2).slice(0, 30))}…</span></p></div><div><h4>Hashing (SHA-256)</h4>${out(CA.hex(CA.hash.sha256(b)))}<p class="note">Always 64 hex digits, whatever goes in. There is no way back, even for you.</p></div></div>`;
+      return `<div class="two"><div><h2 class="h4">Encoding (Base64)</h2>${out(CA.b64(b))}<p class="note">Reversed by anyone, no secret needed: <b>${h(CA.from8(CA.unb64(CA.b64(b))))}</b></p></div><div><h2 class="h4">Encryption (ChaCha20)</h2>${out(c)}<p class="note">With the key: <b>${h(CA.from8(CA.chachaXor(back, k, n)))}</b><br>With the wrong key: <span class="m">${h(CA.hex(w2).slice(0, 30))}…</span></p></div><div><h2 class="h4">Hashing (SHA-256)</h2>${out(CA.hex(CA.hash.sha256(b)))}<p class="note">Always 64 hex digits, whatever goes in. There is no way back, even for you.</p></div></div>`;
     },
   });
 
@@ -899,7 +899,7 @@
         last = null;
       const RN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'],
         KB = ['QWERTZUIO', 'ASDFGHJK', 'PYXCVBNML'];
-      el.innerHTML = `<header><h4>Enigma ${full ? 'M3 / M4 simulator' : 'machine'}</h4><button class="b s" data-r>Reset to start position</button></header>${full ? '<div class="row"><label class="f n"><span>Model</span><select data-c="m4"><option value="">M3, three rotors</option><option value="1">M4 naval, four rotors</option></select></label></div>' : ''}<div class="row" data-set></div><div data-win style="display:flex;gap:10px;justify-content:center"></div><div data-path></div><p class="note" data-n style="min-height:3em">Type on the keyboard below. A lamp shows the enciphered letter.</p><div class="two"><div class="kb" data-l aria-hidden="true"></div><div class="kb" data-k></div></div><div data-pb></div><div class="two"><label class="f w"><span>Type or paste a whole message</span><textarea data-in rows="2" spellcheck="false" placeholder="ANGRIFF IM MORGENGRAUEN"></textarea></label><div><p class="note">Tape</p><div class="out" data-o aria-live="polite"></div></div></div><div class="row"><button class="b s" data-bk>Decipher the tape: reset and feed it back in</button><button class="b s" data-cp>Copy output</button></div>`;
+      el.innerHTML = `<header><h2 class="h4">Enigma ${full ? 'M3 / M4 simulator' : 'machine'}</h2><button class="b s" data-r>Reset to start position</button></header>${full ? '<div class="row"><label class="f n"><span>Model</span><select data-c="m4"><option value="">M3, three rotors</option><option value="1">M4 naval, four rotors</option></select></label></div>' : ''}<div class="row" data-set></div><div data-win style="display:flex;gap:10px;justify-content:center"></div><div data-path></div><p class="note" data-n style="min-height:3em">Type on the keyboard below. A lamp shows the enciphered letter.</p><div class="two"><div class="kb" data-l aria-hidden="true"></div><div class="kb" data-k></div></div><div data-pb></div><div class="two"><label class="f w"><span>Type or paste a whole message</span><textarea data-in rows="2" spellcheck="false" placeholder="ANGRIFF IM MORGENGRAUEN"></textarea></label><div><p class="note">Tape</p><div class="out" data-o aria-live="polite"></div></div></div><div class="row"><button class="b s" data-bk>Decipher the tape: reset and feed it back in</button><button class="b s" data-cp>Copy output</button></div>`;
       const cfg = () => ({ ...st, rotors: st.m4 ? st.rotors : st.rotors.slice(-3) }),
         reset = () => {
           E = CA.enigma(cfg());

@@ -106,14 +106,14 @@
         'Message generator',
         'Make a challenge for yourself, or encipher a message for a friend and send them the result.',
       ) +
-      `<div class="app"><h4>A random intercept</h4><div class="row"><label class="f"><span>Difficulty</span><select id="gl"><option value="1">Cadet</option><option value="2">Junior</option><option value="3">Field</option><option value="4">Senior</option></select></label><label class="f"><span>Cipher</span><select id="gc"><option value="">Surprise me</option>${Object.values(
+      `<div class="app"><h2 class="h4">A random intercept</h2><div class="row"><label class="f"><span>Difficulty</span><select id="gl"><option value="1">Cadet</option><option value="2">Junior</option><option value="3">Field</option><option value="4">Senior</option></select></label><label class="f"><span>Cipher</span><select id="gc"><option value="">Surprise me</option>${Object.values(
         POOL,
       )
         .flat()
         .map(i => `<option value="${i}">${CA.ciphers[i].name}</option>`)
         .join(
           '',
-        )}</select></label><button class="b p" id="gg">New message</button></div></div><div id="go"></div><div class="app"><h4>A message of your own</h4><div class="row">${CA.fields(
+        )}</select></label><button class="b p" id="gg">New message</button></div></div><div id="go"></div><div class="app"><h2 class="h4">A message of your own</h2><div class="row">${CA.fields(
         [
           ['m', 'Message', 'area', 'The key is under the third flowerpot'],
           ['c', 'Cipher', 'select', 'vigenere', CA.cipherList.map(c => [c.id, c.name])],

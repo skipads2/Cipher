@@ -564,7 +564,7 @@
               b = L[Math.max(0, i - 1)];
             const d = a.s.map((x, k) => (x !== b.s[k] ? [k % 4, k >> 2, 'a'] : null)).filter(Boolean);
             $('[data-v]', el).innerHTML =
-              `<h4>Round ${a.r}: ${a.op}</h4><div class="row c" style="gap:22px">${i ? `<div><p class="note">Before</p>${st4(b.s)}</div><span style="font-size:30px" class="gold">→</span>` : ''}<div><p class="note">After</p>${st4(a.s, d)}</div></div><p class="note" style="min-height:3em">${D[a.op]}</p><p class="m">Ciphertext: ${hex(L[L.length - 1].s)}</p>`;
+              `<h2 class="h4">Round ${a.r}: ${a.op}</h2><div class="row c" style="gap:22px">${i ? `<div><p class="note">Before</p>${st4(b.s)}</div><span style="font-size:30px" class="gold">→</span>` : ''}<div><p class="note">After</p>${st4(a.s, d)}</div></div><p class="note" style="min-height:3em">${D[a.op]}</p><p class="m">Ciphertext: ${hex(L[L.length - 1].s)}</p>`;
           },
           { start: st, ms: 900 },
         );
@@ -851,7 +851,7 @@
         s = N.pow(v.m, d, n);
       return (
         TOY +
-        `<div class="two"><div><h4>Key generation</h4><p class="m">n = p·q = ${n}<br>φ(n) = (p−1)(q−1) = ${f}<br>d = e⁻¹ mod φ(n) = ${d}<br>check: e·d mod φ(n) = ${(B(v.e) * d) % f}</p><p><b class="good">Public:</b> (${n}, ${v.e})<br><b class="bad">Private:</b> d = ${d}</p></div><div><h4>Encrypt and decrypt</h4><p class="m">c = mᵉ mod n = <b class="gold">${c}</b><br>m = cᵈ mod n = <b class="gold">${z}</b></p><h4>Sign and verify</h4><p class="m">s = mᵈ mod n = ${s}<br>sᵉ mod n = ${N.pow(s, v.e, n)} ✓</p></div></div><p class="note">The attacker sees n and e. To get d they need φ(n), and to get φ(n) they must factor n. Here that takes ${N.pollard(n)?.steps ?? 'a few'} steps of Pollard’s rho.</p>`
+        `<div class="two"><div><h2 class="h4">Key generation</h2><p class="m">n = p·q = ${n}<br>φ(n) = (p−1)(q−1) = ${f}<br>d = e⁻¹ mod φ(n) = ${d}<br>check: e·d mod φ(n) = ${(B(v.e) * d) % f}</p><p><b class="good">Public:</b> (${n}, ${v.e})<br><b class="bad">Private:</b> d = ${d}</p></div><div><h2 class="h4">Encrypt and decrypt</h2><p class="m">c = mᵉ mod n = <b class="gold">${c}</b><br>m = cᵈ mod n = <b class="gold">${z}</b></p><h2 class="h4">Sign and verify</h2><p class="m">s = mᵈ mod n = ${s}<br>sᵉ mod n = ${N.pow(s, v.e, n)} ✓</p></div></div><p class="note">The attacker sees n and e. To get d they need φ(n), and to get φ(n) they must factor n. Here that takes ${N.pollard(n)?.steps ?? 'a few'} steps of Pollard’s rho.</p>`
       );
     },
   });
@@ -873,7 +873,7 @@
         x = N.bsgs(g, A, p);
       return (
         TOY +
-        `<div class="two" style="text-align:center"><div><h4>Alice</h4><p class="m">secret a = ${v.a}<br>sends gᵃ = <b class="gold">${A}</b><br>computes ${Q}ᵃ = <b class="good">${s}</b></p></div><div><h4>On the wire (Eve sees this)</h4><p class="m">p = ${p}, g = ${g}<br>${A} →<br>← ${Q}</p></div><div><h4>Bob</h4><p class="m">secret b = ${v.b}<br>sends gᵇ = <b class="gold">${Q}</b><br>computes ${A}ᵇ = <b class="good">${t}</b></p></div></div><p>Both hold <b class="good">${s}</b> and it never crossed the wire.</p><p class="note">Eve must solve ${g}ˣ ≡ ${A} (mod ${p}). At this size: x = ${x.x} after about ${x.table + x.giant} steps. At 2,048 bits nobody knows how to do it on a classical computer.</p>`
+        `<div class="two" style="text-align:center"><div><h2 class="h4">Alice</h2><p class="m">secret a = ${v.a}<br>sends gᵃ = <b class="gold">${A}</b><br>computes ${Q}ᵃ = <b class="good">${s}</b></p></div><div><h2 class="h4">On the wire (Eve sees this)</h2><p class="m">p = ${p}, g = ${g}<br>${A} →<br>← ${Q}</p></div><div><h2 class="h4">Bob</h2><p class="m">secret b = ${v.b}<br>sends gᵇ = <b class="gold">${Q}</b><br>computes ${A}ᵇ = <b class="good">${t}</b></p></div></div><p>Both hold <b class="good">${s}</b> and it never crossed the wire.</p><p class="note">Eve must solve ${g}ˣ ≡ ${A} (mod ${p}). At this size: x = ${x.x} after about ${x.table + x.giant} steps. At 2,048 bits nobody knows how to do it on a classical computer.</p>`
       );
     },
   });
@@ -1076,7 +1076,7 @@
       ]
         .map(
           ([n, f, s]) =>
-            `<div><h4>${n} <small class="${s === 'broken' ? 'bad' : 'good'}">${s === 'broken' ? 'collisions are practical: do not use for security' : 'no known practical attack'}</small></h4><p class="m note">${hex(f(A))}<br>${hex(f(Z))}</p><p class="note">Bits that differ: ${d(f)}</p></div>`,
+            `<div><h2 class="h4">${n} <small class="${s === 'broken' ? 'bad' : 'good'}">${s === 'broken' ? 'collisions are practical: do not use for security' : 'no known practical attack'}</small></h2><p class="m note">${hex(f(A))}<br>${hex(f(Z))}</p><p class="note">Bits that differ: ${d(f)}</p></div>`,
         )
         .join('');
     },

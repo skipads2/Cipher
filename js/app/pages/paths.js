@@ -62,7 +62,7 @@
         'Each path is a short course through lessons from several modules, in an order that builds. Pick one and the home page will always know your next lesson. You can switch at any time; progress is shared.',
       ) +
       `<p>${P ? `Your placement test suggested <a href="#module-${P.start}">Module ${CA.modules.find(m => m.id === P.start).n}</a>. ` : ''}<a href="#placement">${P ? 'Take the placement test again' : 'Not sure where to begin? Take the ten-minute placement test'}</a>.</p>` +
-      `<div class="cards">${PATHS.map(p => {
+      `<h2 class="sr">Paths</h2><div class="cards">${PATHS.map(p => {
         const n = p.ids.filter(done).length,
           on = S.s.path === p.id;
         return `<div class="card ${n === p.ids.length ? 'done' : ''}">${on ? '<span class="stamp">Following</span>' : ''}<h3>${p.title}</h3><p>${p.blurb}</p><span class="k"><span>${p.ids.length} lessons · about ${p.hours} h</span><span>${n} done</span></span>${meter((n / p.ids.length) * 100)}<div class="row"><button class="b s ${on ? 'on' : 'p'}" data-p="${p.id}">${on ? 'Following' : 'Follow this path'}</button><a class="b s" href="#path-${p.id}">See the lessons</a></div></div>`;

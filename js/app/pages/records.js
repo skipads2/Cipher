@@ -29,7 +29,7 @@
         'Historical archive',
         'Seventeen files. Each separates what is documented from what is argued about. Images are drawn for the Academy; links lead to the original documents and photographs.',
       ) +
-      `<div class="cards">${CA.archive.map(a => `<a class="card" href="#file-${a.id}"><h3>${a.title}</h3><p>${a.tease}</p><span class="k"><span>${a.years}</span><span>${a.status}</span></span></a>`).join('')}</div>`;
+      `<h2 class="sr">Files</h2><div class="cards">${CA.archive.map(a => `<a class="card" href="#file-${a.id}"><h3>${a.title}</h3><p>${a.tease}</p><span class="k"><span>${a.years}</span><span>${a.status}</span></span></a>`).join('')}</div>`;
   };
   const dossier = (a, back, name, extra = '') =>
     `<article class="doc"><header class="lh"><div><p class="meta"><a href="#${back}">${name}</a> · ${a.years}</p><h1>${a.title}</h1></div><span class="stamp">${a.status}</span></header>${a.art ? `<figure style="margin:24px 0 8px">${a.art()}<figcaption style="font-size:15px;color:var(--ink2)">${a.cap || ''}</figcaption></figure>` : ''}${md(a.body)}${a.line ? `<h2>Timeline</h2><div class="tl">${a.line.map(l => `<div><b>${l[0]}</b><p>${inl(l[1])}</p></div>`).join('')}</div>` : ''}${extra}${a.see ? `<h2>See the originals</h2>${md(a.see)}` : ''}</article>`;
@@ -46,7 +46,7 @@
           'Unsolved mysteries',
           'These are real. Many clever people have failed at them and many others have announced success too soon. Transcriptions are labelled; theories are labelled as theories.',
         ) +
-        `<div class="cards">${CA.unsolved.map(a => `<a class="card" href="#unsolved-${a.id}"><h3>${a.title}</h3><p>${a.tease}</p><span class="k"><span>${a.years}</span><span>${a.status}</span></span></a>`).join('')}</div>`;
+        `<h2 class="sr">Mysteries</h2><div class="cards">${CA.unsolved.map(a => `<a class="card" href="#unsolved-${a.id}"><h3>${a.title}</h3><p>${a.tease}</p><span class="k"><span>${a.years}</span><span>${a.status}</span></span></a>`).join('')}</div>`;
       return;
     }
     main().innerHTML = dossier(
@@ -162,7 +162,7 @@
             n = CA.clean(c),
             f = CA.an.counts(n),
             r = CA.refs[id] || {};
-          return `<div><h4>${CA.ciphers[id].name}</h4>${stats(stat('IC', CA.an.ic(n).toFixed(4)), stat('Entropy', CA.an.entropy([...n]).toFixed(2)), stat('Length', n.length), stat('Keys', `<span style="font-size:19px">${inl(r.keys || '–')}</span>`))}${CA.bars(f, [...AZ], { h: 90, fmt: x => x })}<p class="note">${inl(r.weak || '')}</p></div>`;
+          return `<div><h2 class="h4">${CA.ciphers[id].name}</h2>${stats(stat('IC', CA.an.ic(n).toFixed(4)), stat('Entropy', CA.an.entropy([...n]).toFixed(2)), stat('Length', n.length), stat('Keys', `<span style="font-size:19px">${inl(r.keys || '–')}</span>`))}${CA.bars(f, [...AZ], { h: 90, fmt: x => x })}<p class="note">${inl(r.weak || '')}</p></div>`;
         })
         .join(''),
   });

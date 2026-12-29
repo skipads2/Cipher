@@ -21,6 +21,7 @@
       total: 0,
       cards: {},
       tools: {},
+      ui: {},
       seen: {},
     });
   let s;

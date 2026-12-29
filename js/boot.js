@@ -3,6 +3,25 @@
    so the same source can run in the page, in a Web Worker (CA.work) and in Node (tests). */
 (function (g) {
   const CA = (g.CA = { data: {}, mods: [], jobs: {} });
+  // Theme and text size are applied before the first paint, so the page never flashes the wrong colours.
+  CA.look = ui => {
+    if (!g.document) return;
+    const d = g.document.documentElement,
+      t =
+        ui.theme === 'auto'
+          ? g.matchMedia && g.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'day'
+            : 'night'
+          : ui.theme || 'night';
+    d.dataset.theme = t;
+    d.dataset.size = ui.size || 'm';
+    d.dataset.motion = ui.motion || '';
+    const m = g.document.querySelector('meta[name=theme-color]');
+    if (m) m.content = t === 'day' ? '#efe9dc' : '#080e1a';
+  };
+  try {
+    CA.look((JSON.parse(g.localStorage.getItem('cipher-academy-v1')) || {}).ui || {});
+  } catch (e) {}
   CA.mod = f => {
     CA.mods.push(f);
     f(CA);

@@ -54,6 +54,9 @@
   --crim2: #ee9a96;
   --txt: #e6e3da;
   --txt2: #a5b0c2;
+  --hi: var(--parch);
+  --hi2: var(--parch2);
+  --pbg: var(--gold);
   --s1: #c28d24;
   --s2: #3987e5;
   --s3: #d9595f;
@@ -80,7 +83,8 @@ body {
 h1,
 h2,
 h3,
-h4 {
+h4,
+.h4 {
   font-weight: 500;
   line-height: 1.12;
   margin: 0;
@@ -96,7 +100,8 @@ h2 {
 h3 {
   font-size: 21px;
 }
-h4 {
+h4,
+.h4 {
   font: 600 18px/1.25 var(--ui);
 }
 p {
@@ -195,7 +200,7 @@ textarea {
   gap: 10px;
   align-items: center;
   text-decoration: none;
-  color: var(--parch);
+  color: var(--hi);
   font: 500 22px/1.05 var(--read);
   padding: 0 8px 16px;
 }
@@ -203,11 +208,27 @@ textarea {
   width: 40px;
   flex: none;
 }
-#side h4 {
+#side button.g {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: 0;
   color: var(--txt2);
-  font-size: 15px;
-  font-weight: 500;
+  font: 500 15px var(--ui);
   padding: 16px 10px 4px;
+  cursor: pointer;
+  text-align: left;
+}
+#side button.g::after {
+  content: '▾';
+  transition: transform 0.2s;
+}
+#side button.g[aria-expanded='false']::after {
+  transform: rotate(-90deg);
+}
+#side button.g:hover {
+  color: var(--hi);
 }
 #side a.n {
   display: flex;
@@ -263,7 +284,7 @@ textarea {
 .rank {
   margin-left: auto;
   font: 500 17px/1.15 var(--ui);
-  color: var(--parch);
+  color: var(--hi);
   text-align: right;
   text-decoration: none;
   white-space: nowrap;
@@ -334,7 +355,7 @@ section.blk > h2 {
   padding: 8px 18px;
   border: 1px solid var(--brass);
   background: transparent;
-  color: var(--parch);
+  color: var(--hi);
   border-radius: 4px;
   font: 600 18px/1.1 var(--ui);
   cursor: pointer;
@@ -398,7 +419,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 9px 12px;
-  color: var(--parch2);
+  color: var(--hi2);
   font: 16.5px/1.45 var(--mono);
 }
 select {
@@ -440,7 +461,8 @@ select:hover {
   gap: 14px;
 }
 .app > h4,
-.app > header h4 {
+.app > .h4,
+.app > header .h4 {
   color: var(--gold);
   font-size: 19px;
 }
@@ -465,7 +487,7 @@ select:hover {
 .out {
   font: 17px/1.55 var(--mono);
   background: #0a1220;
-  color: var(--parch2);
+  color: var(--hi2);
   border-radius: 3px;
   padding: 12px 14px;
   min-height: 48px;
@@ -488,7 +510,7 @@ select:hover {
 .stat b {
   display: block;
   font: 500 25px/1.15 var(--read);
-  color: var(--parch2);
+  color: var(--hi2);
 }
 .good {
   color: var(--em2) !important;
@@ -553,7 +575,7 @@ table.g th {
 }
 table.g td {
   background: #1b2a44;
-  color: var(--parch2);
+  color: var(--hi2);
 }
 table.g th {
   font: 500 14px var(--ui);
@@ -909,7 +931,7 @@ table.g td.e {
   color: #fff;
 }
 .doc .app .b {
-  color: var(--parch);
+  color: var(--hi);
   border-color: var(--brass);
 }
 .doc .app .b.p {
@@ -1042,7 +1064,15 @@ table.g td.e {
   background: #cfd8bd;
 }
 .card.lock {
-  opacity: 0.55;
+  background: #cdc3a9;
+}
+.card.lock::before {
+  background: #cdc3a9;
+}
+.card.lock h3::after {
+  content: ' · locked';
+  font: 500 15px var(--ui);
+  color: var(--ink2);
 }
 .card .stamp {
   position: absolute;
@@ -1365,7 +1395,7 @@ dialog input {
   gap: 6px 14px;
   align-items: baseline;
   font: 500 19px/1.3 var(--ui);
-  color: var(--parch2);
+  color: var(--hi2);
   border-left: 5px solid currentColor;
   padding: 6px 0 6px 14px;
 }
@@ -1453,4 +1483,167 @@ details > summary {
 }
 .card .b.on {
   color: #fff;
+}
+
+#side a.n[aria-current] span {
+  color: #fff;
+}
+
+/* ---------- Text size ---------- */
+html[data-size='s'] main {
+  zoom: 0.92;
+}
+html[data-size='l'] main {
+  zoom: 1.12;
+}
+html[data-size='xl'] main {
+  zoom: 1.26;
+}
+html[data-size='l'] #side,
+html[data-size='xl'] #side {
+  font-size: 110%;
+}
+html[data-motion='less'] *,
+html[data-motion='less'] *::before {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Daylight: the same room by day. Paper desk, ink type, brass darkened for contrast. ---------- */
+html[data-theme='day'] {
+  color-scheme: light;
+  --night: #efe9dc;
+  --navy: #fbf8f0;
+  --navy2: #ece4d2;
+  --line: #c9bc9d;
+  --em: #2b7560;
+  --em2: #1d6a51;
+  --gold: #85621c;
+  --brass: #8a6a2c;
+  --crim2: #a3323a;
+  --txt: #1c2333;
+  --txt2: #4d586b;
+  --hi: #1c2333;
+  --hi2: #141a28;
+}
+html[data-theme='day'] body {
+  color-scheme: light;
+}
+html[data-theme='day'] pre,
+html[data-theme='day'] textarea,
+html[data-theme='day'] input,
+html[data-theme='day'] select,
+html[data-theme='day'] .out,
+html[data-theme='day'] .steps li {
+  background: #fffdf7;
+  color: var(--txt);
+}
+html[data-theme='day'] main > .lead,
+html[data-theme='day'] .app .note {
+  color: #3d4757;
+}
+html[data-theme='day'] table.g td,
+html[data-theme='day'] .tape i {
+  background: #e6dcc6;
+  color: var(--txt);
+}
+html[data-theme='day'] .hero {
+  background: #dfe9e2;
+}
+html[data-theme='day'] .hero .t p {
+  color: #2b4a40;
+}
+html[data-theme='day'] #side {
+  background: #f6f1e5;
+  border-color: var(--line);
+}
+html[data-theme='day'] #side a.n[aria-current] {
+  background: var(--em);
+}
+html[data-theme='day'] dialog::backdrop {
+  background: #3a342a99;
+}
+html[data-theme='day'] .b.p:not(.doc .b.p),
+html[data-theme='day'] .doc .app .b.p {
+  background: #cfae69;
+  border-color: #a8843f;
+}
+html[data-theme='day'] .b.on {
+  color: #fff;
+}
+html[data-theme='day'] .wheel text {
+  fill: #1c1508;
+}
+
+/* ---------- Print: lessons and records as plain documents ---------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  #side,
+  #top,
+  #menu,
+  .skip,
+  .rail,
+  .row .b,
+  button,
+  dialog,
+  .tabs,
+  .hero svg {
+    display: none !important;
+  }
+  #wrap,
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    display: block !important;
+    zoom: 1 !important;
+  }
+  .doc,
+  .app,
+  .card,
+  .lh {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+    break-inside: avoid;
+  }
+  .doc *,
+  .app *,
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  td,
+  th {
+    color: #000 !important;
+  }
+  .out,
+  pre,
+  textarea,
+  .telegram {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #999;
+    white-space: pre-wrap;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  .doc a[href^='#']::after {
+    content: '';
+  }
+  .quiz .opt {
+    border: 1px solid #999 !important;
+  }
 }

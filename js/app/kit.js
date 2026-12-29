@@ -163,10 +163,22 @@
     const ca = $('#nav a:focus') && document.activeElement.getAttribute('href');
     $('#nav').innerHTML =
       `<a class="n" href="#home"${c === 'home' ? ' aria-current="page"' : ''}>Headquarters</a>` +
-      GROUP.map(
-        ([g, l]) =>
-          `<h4>${g}</h4>${l.map(i => `<a class="n" href="#${i}"${act(i) ? ' aria-current="page"' : ''}>${page(i)[1]}<span>${n[i] ?? ''}</span></a>`).join('')}`,
-      ).join('');
+      GROUP.map(([g, l], gi) => {
+        // a group folds away when its heading is pressed, but never while it holds the current page
+        const shut = (S.s.ui.fold || []).includes(g) && !l.some(act);
+        return `<button class="g" aria-expanded="${!shut}" aria-controls="ng${gi}" data-g="${g}">${g}</button><div id="ng${gi}"${shut ? ' hidden' : ''}>${l.map(i => `<a class="n" href="#${i}"${act(i) ? ' aria-current="page"' : ''}>${page(i)[1]}<span>${n[i] ?? ''}</span></a>`).join('')}</div>`;
+      }).join('');
+    $('#nav').onclick = e => {
+      const b = e.target.closest('button.g');
+      if (!b) return;
+      const f = (S.s.ui.fold = S.s.ui.fold || []),
+        g = b.dataset.g,
+        x = f.indexOf(g);
+      x < 0 ? f.push(g) : f.splice(x, 1);
+      S.save();
+      CA.chrome();
+      $(`#nav button[data-g="${g}"]`).focus();
+    };
     if (ca) {
       const e = $(`#nav a[href="${ca}"]`);
       e && e.focus();

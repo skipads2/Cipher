@@ -13,6 +13,7 @@
     ['escape', 'Escape room', 'cases puzzles story'],
     ['daily', 'Daily cipher', 'challenge today'],
     ['games', 'Games room', 'play puzzles fun cryptogram morse quiz memory'],
+    ['practice', 'Hands-on practice', 'do it yourself encipher decipher break by hand exercises every cipher code'],
     ['lab', 'Cipher laboratory', 'tools encoder decoder'],
     ['solve', 'Solve it for me', 'automatic solver crack decode unknown'],
     ['workbench', 'Cryptanalysis workbench', 'paste ciphertext analyse solve'],
@@ -123,7 +124,7 @@
     ['xor', 'XOR bench', 'xor hex keystream two-time pad', 'xor'],
   ];
   const GROUP = [
-    ['Study', ['curriculum', 'paths', 'campaign', 'escape', 'daily', 'games']],
+    ['Study', ['curriculum', 'paths', 'campaign', 'escape', 'daily', 'practice', 'games']],
     ['Instruments', ['solve', 'lab', 'workbench', 'enigma', 'attacks', 'agents', 'console', 'generator', 'identify']],
     ['Records', ['archive', 'unsolved', 'timeline', 'evolution', 'glossary', 'formulas', 'reference', 'compare']],
     ['Your desk', ['progress', 'notebook', 'mistakes', 'revision', 'exam', 'preferences']],
@@ -151,6 +152,7 @@
         (a === 'curriculum' && /^(lesson|module)-/.test(c)) ||
         (a === 'paths' && (c.startsWith('path-') || c === 'placement')) ||
         (a === 'games' && c.startsWith('games-')) ||
+        (a === 'practice' && c.startsWith('practice-')) ||
         (a === 'campaign' && c.startsWith('mission-')) ||
         (a === 'escape' && c.startsWith('case-')) ||
         (a === 'archive' && c.startsWith('file-')) ||

@@ -511,6 +511,71 @@ const bad = [],
   ok(/Today’s three/.test(await p.locator('main').innerText()), 'home lists today’s three');
   ok(await p.evaluate(() => typeof CA.gameOfDay() === 'string'), 'there is a game of the day');
 
+  // 18. Hands-on practice: every cipher and code can be done by hand
+  await to('practice');
+  const pc = await p.evaluate(() => CA.practiceCount());
+  ok(
+    pc[1] === (await p.evaluate(() => CA.cipherList.length + 15)),
+    `the practice hub lists every cipher and code (${pc[1]})`,
+  );
+  for (const id of ['caesar', 'vigenere', 'railfence', 'playfair', 'hill', 'bifid', 'homophonic', 'chaocipher']) {
+    await to('practice-' + id);
+    const W = 'main [data-w=diy] ';
+    for (let n = 0; n < 30 && (await p.locator(W + 'input[data-a]').count()); n++) {
+      await p.fill(W + 'input[data-a]', '#');
+      for (let t = 0; t < 3; t++) await p.click(W + '[data-g]');
+      const m = (await p.locator(W + '[data-m]').innerText()).match(/It is (.+?)\./);
+      await p.fill(W + 'input[data-a]', m[1]);
+      await p.click(W + '[data-g]');
+    }
+    ok(/Enciphered/.test(await p.locator(W).innerText()), `${id}: enciphered step by step`);
+    await p.click(W + '[data-st=d]');
+    const want = await p.evaluate(id => {
+      const ct = document.querySelector('main [data-w=diy] .lq b').textContent;
+      return CA.dec(id, ct, CA.defaults(id));
+    }, id);
+    await p.fill(W + 'input[data-a]', want);
+    await p.click(W + '[data-g]');
+    ok((await p.locator(W + '.verdict').count()) === 1, `${id}: deciphered`);
+  }
+  await to('practice-caesar');
+  await p.click('main [data-w=diy] [data-st=b]');
+  const broke = await p.evaluate(() => {
+    const el = document.querySelector('main [data-w=diy]'),
+      r = el.querySelector('[data-c=shift]');
+    for (let k = 0; k < 26; k++) {
+      r.value = k;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      if (/Broken\./.test(el.innerText)) return k;
+    }
+    return -1;
+  });
+  ok(broke >= 0, 'a Caesar is broken by turning the shift by hand');
+  ok(!/Shift: 3/.test(await p.locator('main [data-w=diy]').innerText()), 'and the key is not shown while breaking');
+  await to('practice-code-tap');
+  await p.fill(
+    'main [data-w=diycode] input[data-a]',
+    await p.evaluate(() => {
+      const t = document.querySelector('main [data-w=diycode] .tape .now i').innerText,
+        i = 'ABCDEFGHIJLMNOPQRSTUVWXYZ'.indexOf(t === 'K' ? 'C' : t);
+      return Math.floor(i / 5) + 1 + ' ' + ((i % 5) + 1);
+    }),
+  );
+  await p.click('main [data-w=diycode] [data-g]');
+  ok(
+    /Right/.test(await p.locator('main [data-w=diycode] [data-m]').innerText()),
+    'tap code accepts row and column numbers',
+  );
+  await to('practice-code-braille');
+  ok(
+    (await p.locator('main [data-w=diycode] [data-o]').count()) === 4,
+    'braille is chosen from four symbols, not typed',
+  );
+  await to('lesson-playfair');
+  ok((await p.locator('[data-w=diy]').count()) === 1, 'each cipher lesson holds its hands-on exercise');
+  await to('practice');
+  ok((await p.locator('.ticks i.y').count()) >= 16, 'the hub ticks off what has been done');
+
   // 8. Saved progress from before these changes still loads
   await p.evaluate(() => {
     const old = {

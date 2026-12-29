@@ -30,6 +30,19 @@ const { chromium } = require('playwright'),
       'games-walk-vig',
       'games-build',
       'games-craft',
+      ...[
+        'rsa',
+        'playfair',
+        'affine',
+        'overlay',
+        'digraphs',
+        'ic',
+        'alphabet',
+        'mapping',
+        'crib',
+        'twotime',
+        'tap',
+      ].map(k => 'games-' + k),
     ]);
     if (only) routes = routes.filter(r => only.test(r));
     routes = routes.filter((_, i) => i % parts === part);
@@ -101,6 +114,19 @@ const { chromium } = require('playwright'),
               'games-walk-vig',
               'games-build',
               'games-craft',
+              ...[
+                'rsa',
+                'playfair',
+                'affine',
+                'overlay',
+                'digraphs',
+                'ic',
+                'alphabet',
+                'mapping',
+                'crib',
+                'twotime',
+                'tap',
+              ].map(k => 'games-' + k),
             ]);
           if (h && !window.__ok.has(h)) o.push('dead link #' + h);
         });

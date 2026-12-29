@@ -77,6 +77,7 @@ Look for:
 {{pattern}}
 @try
 Enter ‹XYZZYX› and ‹ABCADEF›. Long words with repeated letters are nearly unique, like fingerprints: MISSISSIPPI has one match.
+{{digraphmap}}
 @break
 ~~~
 const shape = w => [...w].map(c => w.indexOf(c)).join(".");
@@ -218,6 +219,7 @@ To find a key length $k$, cut the text into $k$ columns and average their ICs. A
 {{ic}}
 @try
 {{freq:vig}}
+{{icx}}
 @break
 ~~~
 const c = CA.enc("vigenere", "THE STRENGTH OF A CIPHER LIES IN ITS KEY AND THE KEY LIES IN THE HABITS OF THE PEOPLE WHO CHOOSE IT AND PEOPLE CHOOSE THE SAME THINGS AGAIN AND AGAIN", {key: "CRYPT"});
@@ -360,6 +362,7 @@ Another useful trick is **autocorrelation**: shift the ciphertext by $d$ and cou
 {{ic}}
 @try
 {{jobtool:vigenere}}
+{{game:keylen}}
 @break
 ~~~
 const c = CA.clean(CA.enc("vigenere", "THE STRENGTH OF A CIPHER LIES IN ITS KEY AND THE KEY LIES IN THE HABITS OF THE PEOPLE WHO CHOOSE IT AND PEOPLE CHOOSE THE SAME THINGS AGAIN AND AGAIN", {key: "CRYPT"}));
@@ -503,6 +506,7 @@ Key recovered from four letters.
 @try
 Encipher with a key of your own, then recover it with ciphertext and plaintext alone.
 {{crib}}
+{{kpa}}
 @break
 ~~~
 const P = [[7, 11], [4, 15]], C = [[7, 0], [8, 19]], I = CA.matInv(P);

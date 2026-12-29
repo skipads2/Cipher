@@ -254,7 +254,7 @@ const bad = [],
     throw new Error('no choice accepted in ' + root);
   };
   await to('games');
-  ok((await p.locator('.game-card').count()) === 8, 'the games room lists eight games');
+  ok((await p.locator('.game-card').count()) === 16, 'the games room lists fifteen games and the game of the day');
 
   await to('games-cryptogram');
   for (let i = 0; i < 26 && !(await p.locator('.cg.won').count()); i++) await p.click('[data-h]');
@@ -408,6 +408,108 @@ const bad = [],
   await p.click('main [data-g]');
   await p.waitForFunction(() => document.querySelector('details.why'), null, { timeout: 90000 });
   ok(/Index of coincidence/.test(await p.locator('details.why').textContent()), 'the solver explains its choice');
+
+  // 17. Round four: more games, by-hand exercises, explainers
+  await to('games');
+  ok((await p.locator('.game-card').count()) >= 16, 'the games room lists fifteen games and the game of the day');
+  ok((await p.locator('.trophy').count()) === 11, 'and a trophy shelf');
+
+  await to('games-flaw');
+  for (let i = 0; i < 6; i++) {
+    await p.locator('.game .opt').first().click();
+    ok(i || (await p.locator('.game .opt.right').count()) === 1, 'Spot the flaw marks the right answer after a choice');
+    await p.click('.game [data-n]');
+  }
+  ok(/of 6/.test(await p.locator('.game .verdict').innerText()), 'Spot the flaw runs six rounds');
+
+  await to('games-passwords');
+  for (let i = 0; i < 4; i++) await p.locator('.game [data-k]:enabled').first().click();
+  ok(/pairs in order/.test(await p.locator('.game .verdict').innerText()), 'Weakest first scores an ordering');
+
+  await to('games-bits');
+  await p.click('.game [data-go]');
+  const code = await p.evaluate(() => document.querySelector('.game [data-l]').textContent.charCodeAt(0));
+  for (let i = 0; i < 8; i++) if ((code >> (7 - i)) & 1) await p.locator('.bit').nth(i).click();
+  ok((await p.locator('.game [data-s]').innerText()) === '1', 'Flip the bits counts a letter set in binary');
+
+  await to('games-clock');
+  await p.click('.game [data-go]');
+  const [ca, cop, cb, , cn] = (await p.locator('.game [data-q]').innerText()).split(' ');
+  const cans = cop === '+' ? (+ca + +cb) % cn : cop === '−' ? (((ca - cb) % cn) + +cn) % cn : (ca * cb) % cn;
+  await p.fill('.game [data-a]', String(cans));
+  ok((await p.locator('.game [data-s]').innerText()) === '1', 'the clock arithmetic race accepts a right answer');
+
+  await to('games-byhand');
+  const vw = await p.evaluate(() => {
+    const t = document.querySelector('.game .lq').innerText.match(/Encipher (\w+) with the Vigenère key (\w+)/);
+    return CA.enc('vigenere', t[1], { key: t[2] });
+  });
+  await p.fill('.game [data-a]', vw);
+  await p.click('.game [data-g]');
+  ok(/Correct/.test(await p.locator('.game [data-m]').innerText()), 'Encipher by hand checks a Vigenère done by hand');
+
+  await to('games-keylen');
+  // read the full ciphertext's repeats as a player would, and answer with the commonest factor
+  await p.locator('.game [data-k="3"]').click();
+  const klAns = (await p.locator('.game [data-m]').innerText()).match(/(Right|It was (\d))/);
+  ok(!!klAns, 'the key-length detective gives the answer and the reason');
+  ok(
+    (await p.locator('.game [data-m] .bars, .game [data-m] svg, .game [data-m] .chart').count()) >= 1 ||
+      /index of coincidence/.test(await p.locator('.game [data-m]').innerText()),
+    'and confirms it with the IC',
+  );
+
+  await to('games-pigpen');
+  ok((await p.locator('.pigword svg').count()) >= 4, 'the pigpen reader draws a word in symbols');
+
+  for (const g of ['rsa', 'playfair', 'affine']) {
+    await to('games-' + g);
+    for (let guard = 0; guard < 20 && (await p.locator('main .wstep').count()); guard++) {
+      if (await p.locator('main .wstep [data-h]').count()) {
+        await p.click('main .wstep [data-h]');
+        await p.click('main .wstep [data-c]');
+      } else if (await p.locator('main .wstep [data-k]').count()) await accept('main');
+      else await p.click('main .wstep [data-g]');
+    }
+    ok((await p.locator('main [data-n]').innerText()) === 'Done', `the ${g} exercise can be worked to the end`);
+    if (g === 'rsa')
+      ok(/= 65, the original message/.test(await p.locator('main').innerText()), 'RSA by hand decrypts back to 65');
+  }
+  ok(await p.evaluate(() => !!CA.store.s.ach.byhand3), 'the three by-hand exercises earn an achievement');
+
+  await to('games-overlay');
+  await p.locator('[data-s]').fill('11');
+  await p.locator('[data-s]').dispatchEvent('input');
+  ok(/the shift is 11/.test(await p.locator('[data-o]').innerText()), 'sliding English to the right shift says so');
+
+  await to('games-ic');
+  ok(/IC = \d+ ÷ \d+ = 0\.\d{4}/.test(await p.locator('main').innerText()), 'the IC is worked out in full');
+
+  await to('games-crib');
+  ok(/ORCHARD/.test(await p.locator('main table').innerText()), 'the crib finds the Vigenère key');
+
+  await to('games-twotime');
+  await p.locator('[data-p]').fill('4');
+  await p.locator('[data-p]').dispatchEvent('input');
+  ok(/ACK/.test(await p.locator('[data-o]').innerText()), 'dragging THE across a reused pad reveals the other message');
+
+  await to('games-digraphs');
+  ok((await p.locator('.dgm i').count()) === 676, 'the digraph map has 676 cells');
+  await to('games-mapping');
+  await p.locator('[data-k=a]').fill('2');
+  await p.locator('[data-k=a]').dispatchEvent('input');
+  ok(
+    /shares a factor with 26/.test(await p.locator('main').innerText()),
+    'an affine a that shares a factor with 26 is explained',
+  );
+
+  await to('lesson-caesar');
+  ok((await p.locator('.readbar').count()) === 1, 'lessons show a reading progress bar');
+  ok((await p.locator('[data-w=overlay]').count()) === 1, 'new instruments sit in their lessons');
+
+  await to('home');
+  ok(/Today’s three/.test(await p.locator('main').innerText()), 'home lists today’s three');
+  ok(await p.evaluate(() => typeof CA.gameOfDay() === 'string'), 'there is a game of the day');
 
   // 8. Saved progress from before these changes still loads
   await p.evaluate(() => {

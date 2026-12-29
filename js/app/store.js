@@ -165,6 +165,16 @@
         'Finish both guided breaks',
         () => (s.games || {})['walk-sub'] && (s.games || {})['walk-vig'],
       ],
+      ['auditor', 'Auditor', 'Spot all six flaws in one round', () => ((s.games || {}).flaw || {}).best >= 6],
+      ['bits10', 'Bit flipper', 'Spell ten letters in Flip the bits', () => ((s.games || {}).bits || {}).best >= 10],
+      [
+        'byhand3',
+        'Pencil and paper',
+        'Finish the three by-hand exercises',
+        () => ['guide-rsa', 'guide-playfair', 'guide-affine'].every(k => (s.games || {})[k]),
+      ],
+      ['gotd5', 'Regular', 'Play the game of the day on five days', () => (s.gotds || 0) >= 5],
+      ['daily3', 'Good habits', 'Do all of today’s three, three times', () => (s.threes || 0) >= 3],
       ['allgames', 'Games master', 'Play every game', () => CA.GAMES && CA.GAMES.every(g => (s.games || {})[g[0]])],
       [
         'notes',

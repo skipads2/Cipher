@@ -21,6 +21,7 @@ There are 26 shifts, one of which does nothing. Two shifts one after the other a
 @break
 **Recognise it:** an English-shaped histogram slid sideways, with the word lengths intact if spaces remain. **Break it:** try all 25, or find the tallest bar and assume it is E. If H is commonest, the shift is probably 3.
 {{brute}}
+{{overlay}}
 @world
 In 2006 the Sicilian Mafia boss Bernardo Provenzano was caught with notes in a shifted number alphabet (A = 4, B = 5…), and investigators read them easily. Augustus used a shift of one and, says Suetonius, wrote AA for the last letter rather than wrapping.
 @test
@@ -107,6 +108,8 @@ $a$ must share no factor with 26. If $a=2$, both A(0) and N(13) land on the same
 $$4a+b\equiv17,\quad 19a+b\equiv10 \;\Rightarrow\; 15a\equiv-7\equiv19 \;\Rightarrow\; a\equiv19\cdot7\equiv3$$
 
 since $15^{-1}=7$. Then $b = 17-12 = 5$. Two letters, whole key.
+{{mapping}}
+{{guide:affine}}
 @world
 The same formula, with bytes and a matrix in place of numbers, is the last part of AES’s S-box. There it is harmless because a *non-linear* step comes first. Alone, linear means solvable.
 @test
@@ -234,6 +237,7 @@ The weakness is visible. Towards the end the alphabet falls back into order, and
 {{cipher:keyword}}
 @try
 Compare the keywords ZEBRA and AARDVARK. Which moves more letters? Pick keywords with late letters to disturb the tail.
+{{kwalpha}}
 @break
 Solve as a [[substitution]]. Then exploit the structure: recover a few letters, and the ordered run at the end lets you fill in the rest. Guess part of the keyword and you may see all of it. A dictionary attack simply tries every word:
 {{jobtool:dictionary}}
@@ -352,6 +356,7 @@ T appears three times and becomes X, F and F. **Decrypt** by subtracting: L − 
 @try
 Try a key of one letter (Caesar again), then a key as long as the message.
 {{cipher:vigenere}}
+{{game:byhand}}
 @break
 **Recognise it:** letters only, IC between 0.038 and 0.050, flat histogram. **Break it** in two moves.
 
@@ -638,6 +643,7 @@ $$C_1 - C_2 = (P_1+K)-(P_2+K)=P_1-P_2$$
 
 The key has vanished, and two English texts remain.
 {{nonce}}
+{{twotime}}
 @world
 The Moscow to Washington hotline of 1963 used one-time tape. Soviet diplomats used pads throughout the war, until in 1942 a factory under pressure printed about 35,000 pages twice. That mistake became [[venona]].
 @test
@@ -933,6 +939,7 @@ Result BF CK PD FI MP BZ. **Decrypt** the same way, moving left and up.
 {{cipher:playfair}}
 @try
 Find a pair that enciphers to its own reverse. In a rectangle AB → CD, the pair BA always gives DC. Remember that.
+{{guide:playfair}}
 @break
 **Recognise it:** even length, at most 25 different letters, no J, and *no doubled letter in any pair*. **Break it:** use the reversal rule. Words such as RECEIVER, DEPARTED contain RE…ER, DE…ED, giving pairs that mirror each other. Common pairs TH, HE, IN, ER can be guessed. By machine, simulated annealing on the square:
 {{jobtool:playfair}}

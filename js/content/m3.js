@@ -300,6 +300,7 @@ Capital and small letters differ by exactly 32, one bit: A is ‹1000001›, a i
 {{bits}}
 @try
 {{code:ascii}}
+{{game:bits}}
 @break
 Known layout is a gift to attackers. English text in ASCII has a top bit of 0 in every byte and mostly begins ‹011›. When two texts are encrypted with one keystream, a space (32) against a letter flips that letter’s case, and shows where the spaces are. See [[nonces]].
 @world
@@ -475,6 +476,7 @@ Nine letters go in one grid, nine in a second with dots, four in an X, four in a
 {{pigpen}}
 @try
 Rearrange the letters in the grids and you have a keyed version, a true monoalphabetic cipher with 26! keys.
+{{game:pigpen}}
 @break
 **Recognise it** on sight: right angles, open boxes and dots. With the standard grid you read it at once; with a rearranged grid, treat each shape as a symbol and solve as [[substitution]].
 @world
@@ -516,6 +518,7 @@ C stands in for K. H is ‹.. ...›, row 2, column 3. On average a letter takes
 {{code:tap}}
 @try
 Tap your name on the table. Then look for the letter that costs ten knocks.
+{{tapper}}
 @break
 **Recognise it:** pairs of counts, each from 1 to 5. As with [[polybius]], a rearranged square makes it a substitution cipher and no more.
 @world

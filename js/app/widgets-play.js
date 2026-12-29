@@ -16,6 +16,7 @@
     if (beat) g.best = score;
     g.last = Date.now();
     S().save();
+    if (CA.onRecord) CA.onRecord(id, score);
     S().check();
     return beat && !first;
   };
@@ -609,6 +610,8 @@
     play();
   };
 
+  // shared with widgets-play2.js
+  CA.play = { GAMES, record, best, clock, pick, fmtT, steps: (...a) => steps(...a), choice: (...a) => choice(...a) };
   CA.GAMES = [
     ['cryptogram', 'Cryptogram', 'Break a famous quotation letter by letter.', 'Substitution'],
     ['lightning', 'Lightning round', 'Sixty seconds of questions from your lessons.', 'Quiz'],

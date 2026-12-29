@@ -49,6 +49,7 @@
     }
     CA.mount(main());
     if (m && m[1] === 'lesson' && CA.glossify) CA.glossify(main());
+    if (m && m[1] === 'lesson' && CA.lessonExtras) CA.lessonExtras(main());
     CA.chrome();
     const t = $('main h1');
     document.title = id === 'home' || !t ? 'The Cipher Academy' : t.textContent + ' · The Cipher Academy';

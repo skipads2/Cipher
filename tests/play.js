@@ -12,6 +12,7 @@ const { chromium } = require('playwright'),
       p = await c.newPage();
     p.on('pageerror', e => bad.push('script error ' + e.message));
     await p.goto(url);
+    await p.evaluate(() => CA.loadLater());
     return p;
   };
   const go = async (p, r) => {

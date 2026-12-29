@@ -19,7 +19,7 @@ const wn = console.warn;
 console.warn = () => {};
 globalThis.katex = require(root + '/vendor/katex/katex.min.js');
 const html = fs.readFileSync(root + '/index.html', 'utf8');
-for (const [, s] of html.matchAll(/<script src="(js\/(?:app|content)\/[^"]+)"/g))
+for (const [, s] of html.matchAll(/<script (?:type="later" data-)?src="(js\/(?:app|content)\/[^"]+)"/g))
   vm.runInThisContext(fs.readFileSync(path.join(root, s), 'utf8'), { filename: s });
 let ok = 0;
 const bad = [];

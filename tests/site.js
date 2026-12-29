@@ -12,6 +12,7 @@ const { chromium } = require('playwright'),
     p.on('pageerror', e => er.push(e.message));
     p.on('console', m => m.type() === 'error' && !/ERR_FILE/.test(m.text()) && er.push(m.text()));
     await p.goto(url);
+    await p.evaluate(() => CA.loadLater());
     let routes = await p.evaluate(() => [
       'home',
       'exam',

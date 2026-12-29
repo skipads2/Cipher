@@ -296,6 +296,8 @@ The same sentence through a substitution and through a transposition. Compare th
 @try
 A rail fence moves letters and changes none.
 {{cipher:railfence}}
+Now combine the two kinds. Stack steps and see what they really amount to, then let the solver attack your design.
+{{pipeline}}
 @break
 Count the letters. If E, T, A are common and Z, Q, J rare, just as in ordinary English, nothing has been replaced: it is transposition. If the histogram has the same jagged shape but with the wrong letters on the peaks, it is substitution. That one test sorts most classical ciphers in a minute.
 @world

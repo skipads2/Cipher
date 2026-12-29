@@ -65,6 +65,8 @@ CODE is ‹-.-. --- -.. .›. Speed is measured with the word PARIS, exactly 50 
 @try
 Hold the key for dots and dashes. Experts never count: each letter becomes a rhythm.
 {{morsekey}}
+Receiving is the harder half. Learn it by ear, at full speed, two letters at a time:
+{{game:morse}}
 @break
 Because Morse is public, listeners identify *people* instead. Each operator’s timing, their **fist**, is as personal as handwriting. In the Second World War, British “Y” stations tracked German units by recognising their operators even when the text could not be read. This is traffic analysis.
 @world
@@ -298,6 +300,7 @@ Capital and small letters differ by exactly 32, one bit: A is ‹1000001›, a i
 {{bits}}
 @try
 {{code:ascii}}
+{{game:bits}}
 @break
 Known layout is a gift to attackers. English text in ASCII has a top bit of 0 in every byte and mostly begins ‹011›. When two texts are encrypted with one keystream, a space (32) against a letter flips that letter’s case, and shows where the spaces are. See [[nonces]].
 @world
@@ -473,6 +476,7 @@ Nine letters go in one grid, nine in a second with dots, four in an X, four in a
 {{pigpen}}
 @try
 Rearrange the letters in the grids and you have a keyed version, a true monoalphabetic cipher with 26! keys.
+{{game:pigpen}}
 @break
 **Recognise it** on sight: right angles, open boxes and dots. With the standard grid you read it at once; with a rearranged grid, treat each shape as a symbol and solve as [[substitution]].
 @world
@@ -514,6 +518,7 @@ C stands in for K. H is ‹.. ...›, row 2, column 3. On average a letter takes
 {{code:tap}}
 @try
 Tap your name on the table. Then look for the letter that costs ten knocks.
+{{tapper}}
 @break
 **Recognise it:** pairs of counts, each from 1 to 5. As with [[polybius]], a rearranged square makes it a substitution cipher and no more.
 @world

@@ -168,7 +168,13 @@
         'Revision',
         'Questions come back after 1, 3, 7, 16 and 35 days, sooner if you miss them. Glossary cards fill any gaps.',
       ) +
-      '<div class="tabs"><button class="b s on" data-r="q">Due questions</button><button class="b s" data-r="g">Glossary cards</button></div><div id="rv"></div>';
+      '<div class="tabs"><button class="b s on" data-r="q">Due questions</button><button class="b s" data-r="t">Name the term</button><button class="b s" data-r="g">Glossary cards</button></div><label class="f chk"><input type="checkbox" id="rr"> <span>Recall first: answer from memory before the choices appear</span></label><div id="rv"></div>';
+    const rr = $('#rr');
+    rr.checked = !!(S.s.ui && S.s.ui.recall);
+    rr.onchange = () => {
+      (S.s.ui = S.s.ui || {}).recall = rr.checked;
+      S.save();
+    };
     const q = () => {
         const byId = new Map(CA.lessonList.flatMap(l => l.quiz).map(x => [x.id, x])),
           wrong = [...new Set(S.s.mistakes.filter(m => !m.fixed).map(m => m.id))].map(i => byId.get(i)).filter(Boolean),
@@ -187,6 +193,31 @@
       card = x => {
         const d = document.createElement('div');
         d.className = 'doc';
+        if (rr.checked && x.o) {
+          // Producing an answer is far better practice than recognising one. The choices come after.
+          d.innerHTML = `<p><b>${inl(x.q)}</b></p><div class="row"><label class="f w"><span>Your answer, from memory</span><input type="text" id="rm" autocomplete="off"></label><button class="b s" id="rs">Show the choices</button></div>`;
+          $('#rv').append(d);
+          const show = () => {
+            const said = $('#rm', d).value.trim();
+            d.innerHTML = said
+              ? `<p class="note">From memory you said: <b>${esc(said)}</b>. Now pick the choice that matches.</p>`
+              : '';
+            d.append(
+              CA.quizEl(x, undefined, () => {
+                const b = document.createElement('button');
+                b.className = 'b p';
+                b.textContent = 'Next';
+                b.onclick = q;
+                d.append(b);
+                CA.chrome();
+              }),
+            );
+          };
+          $('#rs', d).onclick = show;
+          $('#rm', d).onkeydown = e => e.key === 'Enter' && show();
+          $('#rm', d).focus();
+          return;
+        }
         d.append(
           CA.quizEl(x, undefined, () => {
             const b = document.createElement('button');
@@ -198,6 +229,41 @@
           }),
         );
         $('#rv').append(d);
+      },
+      t = () => {
+        // Glossary terms in Leitner boxes: a right answer moves a term up a box and pushes it further out.
+        const G = (S.s.gloss = S.s.gloss || {}),
+          now = Date.now(),
+          due = CA.glossary.filter(c => G[c[0]] && G[c[0]].due <= now),
+          fresh = CA.glossary.filter(c => !G[c[0]]),
+          pool = due.length ? due : fresh.length ? fresh : CA.glossary,
+          c = pool[Math.floor(Math.random() * pool.length)],
+          known = Object.values(G).filter(x => x.box >= 3).length;
+        $('#rv').innerHTML =
+          `<p>${due.length} terms due, ${fresh.length} not yet seen, ${known} of ${CA.glossary.length} known well.</p><div class="doc"><p class="meta">Which term means this?</p><p style="font-size:1.15em">${inl(c[1].replace(new RegExp(c[0].replace(/[^\w ]/g, '.'), 'gi'), '…'))}</p><div class="row"><label class="f w"><span>The term</span><input type="text" id="tg" autocomplete="off"></label><button class="b p s" id="tc">Check</button><button class="b s" id="tn">I don’t know</button></div><p id="tm" aria-live="polite"></p></div>`;
+        const mark = ok => {
+          const e = G[c[0]] || { box: 0 };
+          e.box = ok ? Math.min(5, e.box + 1) : 0;
+          e.due = now + [0.02, 1, 3, 7, 16, 35][e.box] * 864e5;
+          G[c[0]] = e;
+          S.save();
+          $('#tm').innerHTML =
+            `${ok ? '<b class="good">Right.</b>' : `<b class="bad">It is “${esc(c[0])}”.</b>`} <button class="b p s" id="tx">Next term</button>`;
+          $('#tc').disabled = $('#tn').disabled = true;
+          $('#tx').onclick = t;
+          $('#tx').focus();
+        };
+        const names = [
+          c[0],
+          c[0].replace(/\s*\(.*?\)\s*/g, ' ').trim(),
+          ...((c[0].match(/\((.*?)\)/) || [])[1] || '').split(/,\s*/),
+        ].filter(Boolean);
+        $('#tc').onclick = () =>
+          $('#tg').value.trim() &&
+          mark(CA.check($('#tg').value, names) || names.some(n => CA.norm(n) === CA.norm($('#tg').value)));
+        $('#tg').onkeydown = e => e.key === 'Enter' && $('#tc').onclick();
+        $('#tn').onclick = () => mark(false);
+        $('#tg').focus();
       },
       g = () => {
         const c = CA.glossary[Math.floor(Math.random() * CA.glossary.length)];
@@ -212,7 +278,7 @@
       b =>
         (b.onclick = () => {
           $$('[data-r]').forEach(x => x.classList.toggle('on', x === b));
-          b.dataset.r === 'q' ? q() : g();
+          ({ q, t, g })[b.dataset.r]();
         }),
     );
     q();

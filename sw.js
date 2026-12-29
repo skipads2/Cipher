@@ -1,5 +1,5 @@
 /* Offline copy. The network is asked first, so updates appear at once; the cache answers when there is no connection. */
-const NAME = 'cipher-academy-2';
+const NAME = 'cipher-academy-4';
 self.addEventListener('install', e =>
   e.waitUntil(
     (async () => {

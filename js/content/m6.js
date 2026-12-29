@@ -22,6 +22,8 @@ Work down this list and stop at the first match:
 **Worked example.** ‹VYCHM TVLVM JFDPV KGFTK…›: 26 letters, IC 0.0416, flat. Not transposition, not simple substitution. Testing periods, the average column IC jumps to 0.067 at 5. Verdict: periodic polyalphabetic, key length 5.
 @watch
 {{ident}}
+Practise the first question by eye: were the letters moved, or replaced?
+{{game:family}}
 @try
 Encipher one paragraph with several ciphers and see what the identifier makes of each. Then shorten it until it goes wrong.
 {{cipher:playfair}}
@@ -75,6 +77,7 @@ Look for:
 {{pattern}}
 @try
 Enter ‹XYZZYX› and ‹ABCADEF›. Long words with repeated letters are nearly unique, like fingerprints: MISSISSIPPI has one match.
+{{digraphmap}}
 @break
 ~~~
 const shape = w => [...w].map(c => w.indexOf(c)).join(".");
@@ -122,6 +125,10 @@ A small value means a good fit. To break a Caesar cipher by machine, compute $\c
 {{freq:sub}}
 @try
 {{chi}}
+Now do a whole break yourself, one deduction at a time. The page checks each step and explains it.
+{{walk:sub}}
+The same counts also tell languages apart, and their *shape* survives encryption:
+{{langid}}
 @break
 ~~~
 const c = CA.enc("caesar", "FREQUENCY ANALYSIS NEEDS A LITTLE TEXT", {shift: 9});
@@ -212,6 +219,7 @@ To find a key length $k$, cut the text into $k$ columns and average their ICs. A
 {{ic}}
 @try
 {{freq:vig}}
+{{icx}}
 @break
 ~~~
 const c = CA.enc("vigenere", "THE STRENGTH OF A CIPHER LIES IN ITS KEY AND THE KEY LIES IN THE HABITS OF THE PEOPLE WHO CHOOSE IT AND PEOPLE CHOOSE THE SAME THINGS AGAIN AND AGAIN", {key: "CRYPT"});
@@ -265,6 +273,8 @@ Only 5 divides all of them. The six-letter repeat was the word CHOOSE, or part o
 Accidental repeats occur, so do not insist on *every* distance. A repeat of length 3 is often chance; one of length 5 almost never.
 @watch
 {{kasiski}}
+Then follow a complete break from repeats to keyword, making each choice yourself:
+{{walk:vig}}
 @try
 Encipher a text with key ABCD and then a key of the same length but different letters. The repeats fall in the same places.
 @break
@@ -352,6 +362,7 @@ Another useful trick is **autocorrelation**: shift the ciphertext by $d$ and cou
 {{ic}}
 @try
 {{jobtool:vigenere}}
+{{game:keylen}}
 @break
 ~~~
 const c = CA.clean(CA.enc("vigenere", "THE STRENGTH OF A CIPHER LIES IN ITS KEY AND THE KEY LIES IN THE HABITS OF THE PEOPLE WHO CHOOSE IT AND PEOPLE CHOOSE THE SAME THINGS AGAIN AND AGAIN", {key: "CRYPT"}));
@@ -495,6 +506,7 @@ Key recovered from four letters.
 @try
 Encipher with a key of your own, then recover it with ciphertext and plaintext alone.
 {{crib}}
+{{kpa}}
 @break
 ~~~
 const P = [[7, 11], [4, 15]], C = [[7, 0], [8, 19]], I = CA.matInv(P);

@@ -25,7 +25,7 @@
 
   const go = async () => {
     const id = location.hash.slice(1) || 'home',
-      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve|path)-(.+)$/);
+      m = id.match(/^(lesson|module|lab|mission|case|file|unsolved|solve|path|challenge|games)-(.+)$/);
     document.body.classList.remove('nav');
     $('#menu').setAttribute('aria-expanded', 'false');
     if (!CA.ready && !LIGHT.test(id)) {
@@ -48,6 +48,8 @@
       main().innerHTML = `<h1>This page failed to open</h1><p class="bad">${esc(e.message)}</p>`;
     }
     CA.mount(main());
+    if (m && m[1] === 'lesson' && CA.glossify) CA.glossify(main());
+    if (m && m[1] === 'lesson' && CA.lessonExtras) CA.lessonExtras(main());
     CA.chrome();
     const t = $('main h1');
     document.title = id === 'home' || !t ? 'The Cipher Academy' : t.textContent + ' · The Cipher Academy';
@@ -110,7 +112,73 @@
     D.onclick = e => {
       if (e.target === D) D.close();
     };
+    /* Shortcuts: ? lists them; g then a letter goes to a page; [ and ] step through lessons. */
+    const GO = {
+      h: 'home',
+      a: 'games',
+      c: 'curriculum',
+      p: 'paths',
+      l: 'lab',
+      s: 'solve',
+      w: 'workbench',
+      r: 'revision',
+      m: 'mistakes',
+      e: 'enigma',
+      d: 'daily',
+      n: 'notebook',
+      y: 'preferences',
+    };
+    let gPending = 0;
+    const typing = () =>
+      /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    const help = () => {
+      let k = $('#keys');
+      if (!k) {
+        k = document.createElement('dialog');
+        k.id = 'keys';
+        k.setAttribute('aria-label', 'Keyboard shortcuts');
+        k.innerHTML = `<h2 style="margin-top:0">Keyboard shortcuts</h2><table><tr><td><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search</td></tr><tr><td><kbd>?</kbd></td><td>This list</td></tr><tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous and next lesson</td></tr>${Object.entries(
+          GO,
+        )
+          .map(
+            ([a, r]) =>
+              `<tr><td><kbd>g</kbd> <kbd>${a}</kbd></td><td>${(CA.kit.page(r) || [, 'Headquarters'])[1]}</td></tr>`,
+          )
+          .join(
+            '',
+          )}</table><p class="note">Shortcuts are ignored while you type in a box. On the Enigma page your keyboard types into the machine.</p><form method="dialog"><button class="b p s">Close</button></form>`;
+        k.onclick = e => e.target === k && k.close();
+        document.body.append(k);
+      }
+      k.showModal();
+    };
     document.addEventListener('keydown', e => {
+      if (
+        !typing() &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !D.open &&
+        !($('#keys') || {}).open &&
+        !$('main [data-w=enigma]')
+      ) {
+        const now = Date.now();
+        if (e.key === '?') return (e.preventDefault(), help());
+        if (gPending && now - gPending < 1200 && GO[e.key]) {
+          gPending = 0;
+          e.preventDefault();
+          location.hash = GO[e.key];
+          return;
+        }
+        gPending = e.key === 'g' ? now : 0;
+        if (e.key === '[' || e.key === ']') {
+          const id = (location.hash.match(/^#lesson-(.+)/) || [])[1],
+            L = CA.lessonList,
+            i = L.findIndex(l => l.id === id);
+          if (i >= 0 && L[i + (e.key === ']' ? 1 : -1)]) location.hash = 'lesson-' + L[i + (e.key === ']' ? 1 : -1)].id;
+          return;
+        }
+      }
       if (
         (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) ||
         (e.key === 'k' && (e.ctrlKey || e.metaKey))

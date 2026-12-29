@@ -9,6 +9,49 @@
       ['Codebreaking', at('freq'), at('sha')],
       ['Modern and other', at('sha'), 999],
     ];
+  /* One line that shows what an instrument does: a sample run for ciphers and codes, else its purpose. */
+  const SAMPLE = 'ATTACK AT DAWN',
+    DESC = {
+      freq: 'Counts each letter and sets it against English. The first test for any ciphertext.',
+      ngrams: 'Counts letter pairs, triples and repeats: the clues for Playfair and Vigenère.',
+      identifier: 'Reads the statistics and names the likely cipher family.',
+      bruteforce: 'All 25 Caesar shifts at once, best English first.',
+      solver: 'Breaks a simple substitution by climbing towards English.',
+      kasiski: 'Finds repeated sequences and the distances between them.',
+      cribdrag: 'Slide a word you expect along the ciphertext and see what falls out.',
+      pattern: 'Finds English words with the same letter pattern as an enciphered word.',
+      entropy: 'How unpredictable a text or password really is, in bits.',
+      autosolve: 'Paste anything. It removes encodings, guesses the cipher and breaks it.',
+      enigmabreaker: 'Breaks Enigma from ciphertext alone: rotors, start and plugboard.',
+      sha: 'Watch SHA-256 and MD5 change completely when one letter changes.',
+      rsa: 'Make keys, encrypt and sign with numbers small enough to follow.',
+      dh: 'Two parties agree a secret over an open line. Eve watches.',
+      aesrounds: 'AES operation by operation: SubBytes, ShiftRows, MixColumns, AddRoundKey.',
+      ecc: 'Points on an elliptic curve and how adding them works.',
+      bombe: 'Turing and Welchman’s machine: a crib, a menu, and the stops.',
+      numbers: 'Factor numbers and see why size makes RSA safe.',
+      modinv: 'Euclid’s algorithm, step by step, to the inverse.',
+    },
+    preview = x => {
+      if (DESC[x[0]]) return DESC[x[0]];
+      const [kind, arg] = x[3].split(':');
+      try {
+        if (kind === 'cipher' && CA.ciphers[arg]) {
+          const c = CA.enc(arg, SAMPLE);
+          return `${SAMPLE} → ${(CA.ciphers[arg].out === 'digits' ? c : CA.group(c)).slice(0, 30)}`;
+        }
+        if (kind === 'code' && CA.codes[arg]) return `SOS → ${String(CA.codes[arg].enc('SOS')).slice(0, 34)}`;
+      } catch (e) {}
+      const w = CA.widgets[kind] || {},
+        n =
+          (typeof w.note === 'function' ? w.note(arg) : w.note) ||
+          (typeof w.title === 'function' ? w.title(arg) : w.title) ||
+          '';
+      return String(n)
+        .replace(/<[^>]+>/g, '')
+        .split(/(?<=[.:])\s/)[0]
+        .slice(0, 96);
+    };
   R.lab = id => {
     const t = CA.LAB.find(x => x[0] === id);
     if (!t) {
@@ -17,12 +60,24 @@
           'Cipher laboratory',
           `${CA.LAB.length} working instruments. Everything runs on this page; nothing you type is sent anywhere.`,
         ) +
+        `<label class="f w" style="max-width:420px"><span>Find an instrument</span><input id="lf" type="search" placeholder="e.g. vigenere, morse, rsa" autocomplete="off"></label>` +
         LG.map(
           ([n, a, b]) =>
-            `<section class="blk"><h2>${n}</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${CA.LAB.slice(a, b)
-              .map(x => `<a class="b s" href="#lab-${x[0]}">${x[1]}</a>`)
+            `<section class="blk"><h2>${n}</h2><div class="tools">${CA.LAB.slice(a, b)
+              .map(
+                x =>
+                  `<a class="tool" href="#lab-${x[0]}" data-f="${esc((x[1] + ' ' + x[2] + ' ' + x[0]).toLowerCase())}"><b>${x[1]}</b><span>${esc(preview(x))}</span></a>`,
+              )
               .join('')}</div></section>`,
-        ).join('');
+        ).join('') +
+        '<p id="lnone" hidden>No instrument matches. Try a shorter word.</p>';
+      const F = $('#lf');
+      F.oninput = () => {
+        const q = F.value.trim().toLowerCase();
+        $$('.tool').forEach(a => (a.hidden = !!q && !a.dataset.f.includes(q)));
+        $$('main section.blk').forEach(s => (s.hidden = !$$('.tool:not([hidden])', s).length));
+        $('#lnone').hidden = !!$$('.tool:not([hidden])').length;
+      };
       return;
     }
     const L = CA.lessonById[t[4] || t[0]] || CA.lessonById[t[0] + '-cipher'],

@@ -19,6 +19,7 @@ So you may reduce *at any time*. **Worked example:** $7^4 \bmod 10$. $7^2=49\equ
 {{clock}}
 @try
 {{congr}}
+{{game:clock}}
 @break
 Plot $f(x)=3x \bmod 101$ and it is a zigzag of lines: easy to invert. Plot $f(x)=3^x \bmod 101$ and it looks like noise. That is the difference between multiplying and raising to a power, and the root of [[diffie-hellman]].
 {{dlog}}

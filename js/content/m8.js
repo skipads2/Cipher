@@ -274,6 +274,7 @@ Flip one ciphertext bit and see which plaintext bits are affected.
 {{modes}}
 @break
 **No mode here protects against changes.** In CTR, flipping bit 7 in the ciphertext flips precisely bit 7 of the plaintext: *pay 100* becomes *pay 900* without the key. CBC is open to padding oracles ([[chosen-ciphertext]]). The answer is to authenticate: [[gcm]].
+{{game:flaw}}
 @world
 In 2013 Adobe lost 153 million password records encrypted with 3DES in ECB mode. Equal passwords gave equal blocks, and users’ own password hints did the rest. In 2020 researchers found that Zoom was using AES in ECB mode.
 @test
@@ -472,6 +473,7 @@ Small numbers for teaching. **Not secure.**
 {{rsa}}
 @try
 Encrypt the same number twice. The result is identical, and that is a problem.
+{{guide:rsa}}
 @break
 **Textbook RSA is insecure**, even with enormous primes:
 
@@ -521,7 +523,9 @@ Public: a prime $p$ and a generator $g$.
 
 The picture with paint: mixing is easy, unmixing is hard. Both add their secret colour to a common one, exchange the mixtures, and add their own again.
 @watch
-Toy numbers. **Not secure.**
+First the idea, with paint:
+{{paint}}
+Then with numbers. Toy numbers. **Not secure.**
 {{dh}}
 @try
 {{dlog}}
@@ -931,6 +935,7 @@ Real PBKDF2 in your browser. Raise the rounds.
 {{kdf}}
 @try
 {{password}}
+{{game:passwords}}
 @break
 What a graphics card tries per second, in orders of magnitude:
 

@@ -120,7 +120,7 @@
           ['k', 'Keyword', 'text', 'GARDEN'],
         ],
         'gen',
-      )}</div><div class="telegram" id="gt"></div><button class="b s" id="gy" style="justify-self:start">Copy message for a friend</button></div>`;
+      )}</div><div class="telegram" id="gt"></div><div class="row"><button class="b s" id="gy">Copy message for a friend</button></div><h2 class="h4" style="margin-top:14px">Or send it as a challenge</h2><p class="note">Your friend gets a link with the ciphertext and a box to answer in. The link holds only a fingerprint of your message, so the answer cannot be read out of it: they have to break it.</p><div class="row" id="gq"><label class="f"><span>Tell them</span><select id="gw"><option value="2">the cipher and the key</option><option value="1" selected>the cipher only</option><option value="0">nothing</option></select></label><label class="f w"><span>A hint of your own (optional)</span><input id="gh" type="text" maxlength="140" placeholder="It is about the garden"></label><label class="f"><span>Signed</span><input id="gf" type="text" maxlength="40" placeholder="A friend"></label></div><div class="row"><button class="b p s" id="gz">Copy challenge link</button><a class="b s" id="gp" href="#">Try the link yourself</a></div></div>`;
     const n = () =>
         chalUI($('#go'), makeChallenge(CA.fresh(), +$('#gl').value, $('#gc').value || null), {
           ok: hn => S.xp(Math.max(4, 12 - 2 * hn), 'Intercept solved'),
@@ -148,8 +148,82 @@
     };
     $('#gt').parentNode.oninput = mine;
     $('#gy').onclick = e => CA.copy($('#gt').textContent, e.target);
+    const link = () => {
+      const v = CA.vals($('#gt').parentNode),
+        [ct, , keyLine = ''] = $('#gt').textContent.split('\n'),
+        tell = +$('#gw').value;
+      return CA.challengeLink({
+        ct,
+        fp: CA.fingerprint(v.m),
+        n: CA.clean(v.m).length,
+        c: tell ? v.c : undefined,
+        k: tell > 1 ? keyLine.split('. ').slice(1).join('. ') || undefined : undefined,
+        h: $('#gh').value.trim() || undefined,
+        f: $('#gf').value.trim() || undefined,
+      });
+    };
+    $('#gz').onclick = e => CA.copy(link(), e.target);
+    $('#gp').onclick = e => {
+      e.preventDefault();
+      location.href = link();
+    };
     mine();
     n();
+  };
+  /* ---------- Challenge links: #challenge-<base64url JSON> ----------
+     {ct, fp: fingerprint of the plaintext, n: letters, c?: cipher id, k?: key text, h?: hint, f?: from}.
+     The fingerprint is the first 16 hex digits of SHA-256 over the plaintext in capitals, J read as I, no X padding. */
+  CA.fingerprint = t => CA.hex(CA.hash.sha256(CA.utf8(CA.norm(t).replace(/X+$/, '')))).slice(0, 16);
+  const b64u = s => CA.b64(CA.utf8(s)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+    unb64u = s => CA.from8(CA.unb64(s.replace(/-/g, '+').replace(/_/g, '/')));
+  CA.challengeLink = o => location.href.split('#')[0] + '#challenge-' + b64u(JSON.stringify(o));
+  R.challenge = arg => {
+    let o;
+    try {
+      o = JSON.parse(unb64u(arg));
+      if (typeof o.ct !== 'string' || !/^[0-9a-f]{16}$/.test(o.fp)) throw 0;
+    } catch (e) {
+      main().innerHTML =
+        head('A challenge', '') +
+        '<p class="bad">This link is damaged: part of it may have been cut off when it was copied.</p><p><a href="#generator">Make a challenge of your own</a></p>';
+      return;
+    }
+    const c = CA.ciphers[o.c],
+      won = (S.s.chal = S.s.chal || {})[o.fp],
+      n = +o.n || 0;
+    main().innerHTML =
+      head(
+        o.f ? `A challenge from ${esc(String(o.f).slice(0, 40))}` : 'A challenge',
+        `Someone enciphered a message${n ? ` of ${n} letters` : ''} and sent you this. Break it, then type the message below.`,
+      ) +
+      `<div class="telegram scan">${esc(o.ct.slice(0, 5000))}</div><p style="margin:12px 0">${c ? `Cipher: <b>${c.name}</b>.` : 'The cipher is not given.'}${o.k ? ` ${esc(String(o.k).slice(0, 200))}.` : ''}${o.h ? ` Their hint: <i>${esc(String(o.h).slice(0, 140))}</i>` : ''}</p>` +
+      `<div class="app"><label class="f w"><span>The message (spaces and punctuation do not matter)</span><textarea id="ca" rows="2"></textarea></label><div class="row"><button class="b p s" id="cg">Check</button><button class="b s" id="cw">Open in workbench</button><a class="b s" href="#solve-${b64u(o.ct)}">Let the solver try</a></div><p id="cm" aria-live="polite">${won ? '<b class="good">You have already broken this one.</b>' : ''}</p></div>` +
+      (c ? app('cipher', o.c) : '') +
+      `<p class="note">Letting the solver try is allowed, and it is a lesson in itself: a cipher that a machine breaks in a second was never protecting anything.</p><p><a class="b" href="#generator">Send one back</a></p>`;
+    $('#cg').onclick = () => {
+      const m = $('#cm'),
+        g = $('#ca').value;
+      if (CA.fingerprint(g) === o.fp) {
+        m.className = 'good';
+        m.textContent = 'Broken. That is the message.';
+        if (!S.s.chal[o.fp]) {
+          S.s.chal[o.fp] = Date.now();
+          S.xp(c ? 20 : 40, 'Challenge broken');
+        }
+      } else {
+        const k = CA.clean(g).length;
+        m.className = 'bad';
+        m.textContent =
+          n && k !== n
+            ? `Not yet. The message has ${n} letters; yours has ${k}.`
+            : 'Not yet. The letter count is right, so check each letter.';
+      }
+    };
+    $('#cw').onclick = () => {
+      S.s.tools.wb = o.ct;
+      S.save();
+      location.hash = 'workbench';
+    };
   };
   R.identify = () => {
     let sc = 0,

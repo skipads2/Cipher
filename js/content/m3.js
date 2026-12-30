@@ -17,6 +17,7 @@ The test is a single question: **could a stranger with the published manual, and
 @try
 Send the same word through several channels. Notice that nothing here asks you for a key.
 {{code:morse}}
+{{diycode:a1z26}}
 @break
 You do not break an encoding, you *recognise* it. Look at the alphabet in use:
 
@@ -67,6 +68,7 @@ Hold the key for dots and dashes. Experts never count: each letter becomes a rhy
 {{morsekey}}
 Receiving is the harder half. Learn it by ear, at full speed, two letters at a time:
 {{game:morse}}
+{{diycode:morse}}
 @break
 Because Morse is public, listeners identify *people* instead. Each operator’s timing, their **fist**, is as personal as handwriting. In the Second World War, British “Y” stations tracked German units by recognising their operators even when the text could not be read. This is traffic analysis.
 @world
@@ -115,6 +117,7 @@ Our tool writes the internal pause as ˽.
 @try
 Encode CORRECT in both versions and count the units each takes.
 {{code:morse}}
+{{diycode:amorse}}
 @break
 Confusion between two similar codes is a failure mode in its own right. A message is ambiguous when the receiver assumes the wrong table. Every encoding needs an agreed *label*, which is why web pages declare a character set.
 @world
@@ -223,6 +226,7 @@ A number sign makes A to J into 1 to 0.
 {{braille}}
 @try
 {{code:braille}}
+{{diycode:braille}}
 @break
 Not secret, but unfamiliar to most sighted readers, so puzzle setters like it. **Recognise it** by the 2 × 3 cells. The regular structure means that learning ten letters gives you nearly all of them.
 @world
@@ -259,6 +263,8 @@ To go from binary to hex, cut from the right in fours: ‹0100 1101› is 4 and 
 {{code:binary}}
 {{code:hex}}
 {{code:octal}}
+{{diycode:binary}}
+{{diycode:hex}}
 @break
 **Recognise** binary by two symbols in groups of 7 or 8, octal by digits 0 to 7 in groups of three, hex by 0–9A–F in pairs. ASCII letters betray themselves: capitals are 41 to 5A in hex and 101 to 132 in octal, and in binary they all start ‹010›.
 @world
@@ -301,6 +307,7 @@ Capital and small letters differ by exactly 32, one bit: A is ‹1000001›, a i
 @try
 {{code:ascii}}
 {{game:bits}}
+{{diycode:ascii}}
 @break
 Known layout is a gift to attackers. English text in ASCII has a top bit of 0 in every byte and mostly begins ‹011›. When two texts are encrypted with one keystream, a space (32) against a letter flips that letter’s case, and shows where the spaces are. See [[nonces]].
 @world
@@ -338,6 +345,7 @@ Unicode assigns a *code point*, such as U+00E9 for é. UTF-8 packs it into one t
 {{unicode}}
 @try
 {{code:unicode}}
+{{diycode:unicode}}
 @break
 Characters that look the same can have different numbers: Latin *a* is U+0061 and Cyrillic *а* is U+0430. Fake web addresses exploit this.
 {{homoglyph}}
@@ -373,6 +381,7 @@ The output is a third larger: 4 characters for every 3 bytes.
 {{b64steps}}
 @try
 {{code:base64}}
+{{diycode:base64}}
 @break
 **Recognise it:** mixed case with digits, length a multiple of 4, often ending = or ==. Text starting ‹eyJ› is a JSON object, and ‹iVBOR› a PNG picture. **Reverse it** with any tool. There is no key.
 @world
@@ -407,6 +416,7 @@ CODE in this standard (ITA2, holes 1 to 5 from left to right) is ‹01110 00011 
 {{code:baudot}}
 @try
 Encode text with digits and find the shift codes.
+{{diycode:baudot}}
 @break
 A lost shift character turns the rest of a line into figures: WERE becomes 2343. The structure helped codebreakers too. In German traffic operators sent shifts twice to be safe, and that doubling gave Bletchley’s Testery regular patterns inside [[lorenz]] messages.
 @world
@@ -447,6 +457,7 @@ $2^5 = 32 \ge 26$, so five suffice. The *encoding* is public. The *concealment* 
 {{code:bacon}}
 @try
 Write a sentence and mark the letters by hand: upright for a, leaning for b. Ask a friend to find anything strange.
+{{diycode:bacon}}
 @break
 **Recognise it:** any text with exactly two variants: two fonts, two spacings, long and short words, coins heads and tails. Count in fives. If all groups are below 26, you have found it.
 @world
@@ -519,6 +530,7 @@ C stands in for K. H is ‹.. ...›, row 2, column 3. On average a letter takes
 @try
 Tap your name on the table. Then look for the letter that costs ten knocks.
 {{tapper}}
+{{diycode:tap}}
 @break
 **Recognise it:** pairs of counts, each from 1 to 5. As with [[polybius]], a rearranged square makes it a substitution cipher and no more.
 @world
@@ -558,6 +570,7 @@ HELP → 23 15 31 35. Algebraically, letter $n$ (from 0) becomes $(\lfloor n/5\r
 {{cipher:polybius}}
 @try
 Encode with an empty key, then with a keyword. Only the second has a secret.
+{{diy:polybius}}
 @break
 **Recognise it:** digits 1 to 5 only, in pairs. Each pair is one letter, so count pairs and solve as [[substitution]]. The IC of the *pairs* is near 0.066.
 @world
@@ -590,6 +603,7 @@ It trades length for reliability: one letter costs about a second in place of a 
 {{code:nato}}
 @try
 Read your postcode or number plate aloud with it.
+{{diycode:nato}}
 @break
 There is nothing secret here. **Recognise it** by the initials: the first letters spell the message. Puzzle setters bury the words in stories: “Charlie took Oscar’s kilo of…”.
 @world
@@ -665,6 +679,7 @@ Shostakovich signed his works D–S–C–H (D, E flat, C, B). Elgar’s *Enigma
 {{music}}
 @try
 {{code:music}}
+{{diycode:music}}
 @break
 Real melodies move mostly by small steps, repeat phrases and return home. Letters do not. A tune made of text jumps about, and a trained ear or a histogram of intervals finds it quickly. Giovanni Porta and others printed musical ciphers in the 16th to 18th centuries, and they sound terrible.
 @world

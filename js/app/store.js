@@ -175,6 +175,26 @@
       ],
       ['gotd5', 'Regular', 'Play the game of the day on five days', () => (s.gotds || 0) >= 5],
       ['daily3', 'Good habits', 'Do all of today’s three, three times', () => (s.threes || 0) >= 3],
+      [
+        'hands5',
+        'Hands on',
+        'Encipher, decipher and break five ciphers yourself',
+        () => Object.values(s.diy || {}).filter(r => r.e && r.d && r.b).length >= 5,
+      ],
+      [
+        'everyfamily',
+        'Every family',
+        'Encipher a cipher from every family by hand',
+        () =>
+          CA.cipherList &&
+          new Set(CA.cipherList.filter(c => (s.diy || {})[c.id] && s.diy[c.id].e).map(c => c.family)).size >= 9,
+      ],
+      [
+        'codebook',
+        'Codebook',
+        'Encode a word in every code',
+        () => Object.keys(s.diy || {}).filter(k => k.startsWith('code-') && s.diy[k].e).length >= 15,
+      ],
       ['allgames', 'Games master', 'Play every game', () => CA.GAMES && CA.GAMES.every(g => (s.games || {})[g[0]])],
       [
         'notes',

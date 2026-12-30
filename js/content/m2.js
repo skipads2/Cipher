@@ -18,6 +18,7 @@ There are 26 shifts, one of which does nothing. Two shifts one after the other a
 {{wheel}}
 @try
 {{cipher:caesar}}
+{{diy:caesar}}
 @break
 **Recognise it:** an English-shaped histogram slid sideways, with the word lengths intact if spaces remain. **Break it:** try all 25, or find the tallest bar and assume it is E. If H is commonest, the shift is probably 3.
 {{brute}}
@@ -63,6 +64,7 @@ Swap each letter with the one above or below it, in both directions.
 {{wheel:13}}
 @try
 {{cipher:rot13}}
+{{diy:rot13}}
 @break
 There is no key, so there is nothing to find. **Recognise it** by common ROT13 words: GUR is THE, NAQ is AND, LBH is YOU.
 @world
@@ -102,6 +104,7 @@ $a$ must share no factor with 26. If $a=2$, both A(0) and N(13) land on the same
 {{euclid:ext}}
 @try
 {{cipher:affine}}
+{{diy:affine}}
 @break
 **Recognise it:** it looks like any simple substitution. **Break it:** 312 keys is nothing for a machine. By hand, guess two letters. If E(4)→R(17) and T(19)→K(10):
 
@@ -149,6 +152,7 @@ At a million million a second, trying them all takes about 13 million years. **E
 @try
 Give a scrambled alphabet, or a word to build one from.
 {{cipher:substitution}}
+{{diy:substitution}}
 @break
 **Recognise it:** IC near 0.066 and a jagged histogram with wrong letters on top. **Break it by hand:**
 
@@ -198,6 +202,7 @@ and since $25-(25-p)=p$, it undoes itself. WIZARD → DRAZIW, which is the word 
 {{cipher:atbash}}
 @try
 Find words that become other words. HOB → SLY. LOW → OLD. GIRL → TRIO.
+{{diy:atbash}}
 @break
 **Recognise it:** tall bars at V (for E), G (for T), Z (for A), and rarities at A, J, Q. **Break it:** apply it. A cipher without a key is only an encoding that people hope is unfamiliar.
 @world
@@ -238,6 +243,7 @@ The weakness is visible. Towards the end the alphabet falls back into order, and
 @try
 Compare the keywords ZEBRA and AARDVARK. Which moves more letters? Pick keywords with late letters to disturb the tail.
 {{kwalpha}}
+{{diy:keyword}}
 @break
 Solve as a [[substitution]]. Then exploit the structure: recover a few letters, and the ordered run at the end lets you fill in the rest. Guess part of the keyword and you may see all of it. A dictionary attack simply tries every word:
 {{jobtool:dictionary}}
@@ -273,6 +279,7 @@ $$f(\text{symbol}) = \frac{f(\ell)}{h_\ell} \approx 1\%$$
 {{cipher:homophonic}}
 @try
 Encipher EEEEEEEE and count how many different numbers you get. Then encipher a paragraph and look for a peak.
+{{diy:homophonic}}
 @break
 **Recognise it:** more than 26 symbols, almost flat. **Break it** by contacts instead of counts. Homophones for the same letter keep the same *neighbours*: Q’s one symbol is always followed by one of a few symbols, and those must all be U. Repeated sequences appear when the clerk picks the same symbol out of habit. A hill climber that assigns letters to symbols works well with a few hundred characters.
 @world
@@ -313,6 +320,7 @@ Good nomenclators added **nulls** (meaningless symbols), signs meaning *delete t
 {{cipher:nomenclator}}
 @try
 Write a message using none of the listed names, then the same with them. Which looks easier to attack?
+{{diy:nomenclator}}
 @break
 **Recognise it:** mostly low numbers with occasional outsiders. **Break it** in layers: solve the alphabet by homophonic methods, then infer the code words from context. “310 of 322 is dead” is not hard to complete. Clerks made it easier by enciphering only the sensitive words and leaving the rest in clear.
 @world
@@ -357,6 +365,7 @@ T appears three times and becomes X, F and F. **Decrypt** by subtracting: L − 
 Try a key of one letter (Caesar again), then a key as long as the message.
 {{cipher:vigenere}}
 {{game:byhand}}
+{{diy:vigenere}}
 @break
 **Recognise it:** letters only, IC between 0.038 and 0.050, flat histogram. **Break it** in two moves.
 
@@ -407,6 +416,7 @@ $$c_i \equiv p_i + k_i \;(i < n), \qquad c_i \equiv p_i + p_{i-n} \;(i \ge n)$$
 {{cipher:autokey}}
 @try
 Encipher a long message with key A. What does each letter become? (The sum of itself and the one before.)
+{{diy:autokey}}
 @break
 **Recognise it:** flat like Vigenère, but the Kasiski and IC tests find *no* period. **Break it** by using the fact that the key is English. Guess that THE occurs. Subtract it at each position; where the result looks like English, you have found a piece of plaintext $n$ letters earlier. That piece is itself key for another place, and the solution chains outwards.
 {{crib}}
@@ -448,6 +458,7 @@ Check the second letter: E(4) − T(19) = −15 ≡ 11, L. Reverse it: E(4) − 
 {{cipher:beaufort}}
 @try
 Encipher a message, paste the result back in as plaintext with the same key, and encipher again.
+{{diy:beaufort}}
 @break
 **Recognise it:** statistically identical to Vigenère. **Break it:** find the period in the same way. Each column is now a *reversed* Caesar alphabet, $c = k - p$. Apply Atbash to the whole ciphertext and it turns into ordinary Vigenère with a changed key.
 @world
@@ -484,6 +495,7 @@ $c_i \equiv p_i + d_{i \bmod n}$ with $0 \le d \le 9$. Decrypt by counting back.
 {{cipher:gronsfeld}}
 @try
 Use the key 0000. Then 1111. What do you recognise?
+{{diy:gronsfeld}}
 @break
 **Recognise it:** like Vigenère. **Break it** more easily: each letter can come from only ten plaintext letters. Test a probable word: ciphertext D can hide only D, C, B, A, Z, Y, X, W, V, U. Write the ten options under each letter and read across for words.
 {{jobtool:vigenere}}
@@ -523,6 +535,7 @@ $c_i \equiv p_i + b_i$, where $b$ is the book. Decrypt by subtracting the same p
 {{cipher:runningkey}}
 @try
 Use the opening of a book you know. Then see how much damage a misprint or a different edition does.
+{{diy:runningkey}}
 @break
 **Recognise it:** no period, IC near 0.038 but with slight excesses. Two English texts added together are not random: E + E gives I, so I is over-represented, and so are other sums of common letters. **Break it:** drag a probable word along. Where it is right, the *key* also reads as English, and each side extends the other.
 {{crib}}
@@ -561,6 +574,7 @@ Our version turns the disk by a fixed step after a fixed number of letters. Albe
 {{alberti}}
 @try
 {{cipher:alberti}}
+{{diy:alberti}}
 @break
 **Recognise it:** a period equal to 26 blocks at most; within a block it is a simple substitution. **Break it:** gather letters enciphered at the same disk position. Short blocks starve you of statistics, but all positions share *one* scrambled alphabet slid along itself, and once a few positions are aligned, their counts can be added together.
 @world
@@ -602,6 +616,7 @@ Decrypt by subtracting 0, 1, 2… There is no key, so knowing the method is know
 {{cipher:trithemius}}
 @try
 Encipher AAAAAAAA. You have made the alphabet. That regularity is the flaw.
+{{diy:trithemius}}
 @break
 **Recognise it:** double letters in the plaintext become *consecutive* letters: LL gives a pair like XY. **Break it:** subtract the position number. If the start is unknown, there are only 26 to try.
 @world
@@ -636,6 +651,7 @@ The ciphertext tells you the length and nothing else.
 {{otp}}
 @try
 {{cipher:otp}}
+{{diy:otp}}
 @break
 The mathematics cannot be attacked, so people attack the four conditions. *Random? As long as the message? Never reused? Secret?* Reuse is fatal:
 
@@ -688,6 +704,7 @@ Read across: WECR ERDSOEE AIVD. The zigzag repeats every $2(r-1)$ letters. **Dec
 {{cipher:railfence}}
 @try
 At what number of rails does the message come out unchanged? (When the rails outnumber the letters.)
+{{diy:railfence}}
 @break
 **Recognise it:** normal English letter counts and nonsense order. **Break it:** the only key is the number of rails, so try 2, 3, 4… For 2 rails, split the text in half and interleave.
 @world
@@ -726,6 +743,7 @@ Reading round the rod means reading down the columns: WDV EIE ASR RCE EOD. For a
 {{cipher:scytale}}
 @try
 Cut a paper strip, wind it round a pencil, write, unwind, and try a thicker pen.
+{{diy:scytale}}
 @break
 **Recognise it:** English letter counts. **Break it:** try each number of faces. Or wind the strip on a *cone*: at some thickness, words begin to appear.
 @world
@@ -768,6 +786,7 @@ Column A first: EOD, then B: ASR, E: EIE, R: RCE, Z: WDV. Result EODASREIERCEWDV
 {{cipher:columnar}}
 @try
 Encipher a message whose length is not a multiple of the key length. Which columns are longer?
+{{diy:columnar}}
 @break
 **Recognise it:** English counts, broken pairs (few TH, HE). **Break it:** guess the number of columns, cut the text, and slide columns beside each other. Good neighbours make common pairs. Q needs U beside it. H likes T before it.
 {{jobtool:columnar}}
@@ -810,6 +829,7 @@ Columns in the order E, I, P, R, S, T: RE AR SC DEV EEW OID. **Decrypt** in reve
 {{cipher:double}}
 @try
 Use the same key twice, then two different keys. Follow one letter through both.
+{{diy:double}}
 @break
 **Recognise it:** English counts; single-column solvers fail. **Break it:** the classic weakness is several messages of the *same length* with the same keys. Their letters move identically, so you can stack them and anagram all of them at once. For single messages, George Lasry and colleagues showed in 2014 that hill climbing with divide-and-conquer can work, solving Klaus Schmeh’s challenge with keys of 20 to 25 letters.
 @world
@@ -850,6 +870,7 @@ Down the right side E O D, along the bottom E R E V, up the left D W, along the 
 {{cipher:route}}
 @try
 Compare the spiral with a simple zigzag of columns. Which leaves longer readable fragments? (Look along the edges.)
+{{diy:route}}
 @break
 **Recognise it:** English counts with runs of *reversed or intact words* where the route follows a row. **Break it:** factor the length to get possible rectangles, then try the handful of likely routes. Long fragments give the path away.
 @world
@@ -892,6 +913,7 @@ A alone: RO. M alone: ACD. The two Os together, row by row: ED SE E. The two Ts 
 {{cipher:myszkowski}}
 @try
 Use a keyword with no repeats. It is now exactly columnar.
+{{diy:myszkowski}}
 @break
 **Recognise it:** as columnar, but the standard solver finds only part of the text. **Break it:** let the solver allow tied columns. Because tied columns are read across, digraphs from the plaintext can survive: in the example ED and WE are still intact.
 @world
@@ -940,6 +962,7 @@ Result BF CK PD FI MP BZ. **Decrypt** the same way, moving left and up.
 @try
 Find a pair that enciphers to its own reverse. In a rectangle AB → CD, the pair BA always gives DC. Remember that.
 {{guide:playfair}}
+{{diy:playfair}}
 @break
 **Recognise it:** even length, at most 25 different letters, no J, and *no doubled letter in any pair*. **Break it:** use the reversal rule. Words such as RECEIVER, DEPARTED contain RE…ER, DE…ED, giving pairs that mirror each other. Common pairs TH, HE, IN, ER can be guessed. By machine, simulated annealing on the square:
 {{jobtool:playfair}}
@@ -986,6 +1009,7 @@ The key works only if $\det K$ shares no factor with 26. See [[matrices]].
 {{matrix}}
 @try
 {{cipher:hill}}
+{{diy:hill}}
 @break
 **Recognise it:** length a multiple of 2 or 3, IC near random for 3 × 3. **Break it:** it is *linear*. With $n$ known blocks stacked into matrices, $C = KP$, so
 
@@ -1044,6 +1068,7 @@ Read the rows and then the columns, in pairs: 21 31 42 22 12 22 = R F N D E D. *
 {{cipher:bifid}}
 @try
 Change one plaintext letter and see which outputs change. Then set the period to 1.
+{{diy:bifid}}
 @break
 **Recognise it:** 25 letters, IC around 0.045. **Break it:** compare how often letters occur at distance $d$ apart. Coordinates of one letter land about half a period away from each other, so a statistical bump shows the period. Then anneal on the square, scoring by quadgrams, or work from a long crib.
 @world
@@ -1078,6 +1103,7 @@ $$27 = 3^3 \quad\text{just as}\quad 25 = 5^2$$
 {{cipher:trifid}}
 @try
 Compare the IC of a long text under bifid and trifid. Trifid should be flatter.
+{{diy:trifid}}
 @break
 **Recognise it:** 27 symbols, often a + or a full stop among the letters. **Break it:** find the period statistically, then anneal the cube. More text is needed than for bifid because the statistics are fainter.
 @world
@@ -1122,6 +1148,7 @@ For HE: find h top left (row 2, column 3) and e bottom right (row 1, column 5). 
 {{cipher:foursquare}}
 @try
 Encipher EE. Playfair could not do that.
+{{diy:foursquare}}
 @break
 **Recognise it:** even length, doubled pairs allowed. **Break it:** pair statistics survive: TH always gives the same pair. With known text, each pair places one letter in each keyed square. Then anneal both squares.
 @world
@@ -1156,6 +1183,7 @@ Look at the first pair: HE stayed HE. About one pair in five is unchanged. **Dec
 {{cipher:twosquare}}
 @try
 Encipher a paragraph and look for plaintext pairs showing through.
+{{diy:twosquare}}
 @break
 **Recognise it:** even length with fragments of readable text, the famous *transparencies*. **Break it:** use the 20% of transparent pairs as free cribs. Then solve as pair substitution.
 @world
@@ -1199,6 +1227,8 @@ A: FDA, C: DAA, G: AD, O: XX, R: XF. Result FDADAAADXXXF. **Decrypt** in reverse
 {{cipher:adfgvx}}
 @try
 {{cipher:adfgx}}
+{{diy:adfgx}}
+{{diy:adfgvx}}
 @break
 **Recognise it:** at a glance: only 5 or 6 different letters. **Break it:** first undo the transposition. The right column order makes the *pairs* have the uneven statistics of English (IC near 0.066 on pairs), and wrong orders do not. Then solve a simple substitution. Two messages with the same beginning help enormously.
 @world
@@ -1242,6 +1272,7 @@ D = 23 and R = 14, so D enciphers to 37. DYNAMITE → 37 106 62 36 67 47 86 26. 
 {{cipher:nihilist}}
 @try
 Encipher UUUU with key UUUU, then AAAA with AAAA. Which numbers can only arise in one way?
+{{diy:nihilist}}
 @break
 **Recognise it:** two-digit numbers with some above 100. **Break it:** the carrying leaks. A value of 22 can only be 11 + 11; 110 only 55 + 55. For each position in the key period, high and low values restrict the key digits sharply. Find the period as for Vigenère, then use the ranges.
 @world
@@ -1280,6 +1311,7 @@ With the keyed alphabet from ROUNDTABLE assigned to triples in the order ‹...�
 {{cipher:fracmorse}}
 @try
 Encipher E, then EE, then EEE. The output grows irregularly.
+{{diy:fracmorse}}
 @break
 **Recognise it:** 26 letters with an unusual but not flat distribution, and an IC near 0.045. **Break it:** the triples obey rules: no two breaks can make ‹xxx›, and Morse letters have at most four signs. Guess a crib, write its Morse, and slide it: only three alignments are possible. Hill climb on the 26-letter key, scoring the decoded text.
 @world
@@ -1317,6 +1349,7 @@ The permutation is constantly churned, and the churn depends on the message, so 
 {{cipher:chaocipher}}
 @try
 Encipher AAAAAAAAAA. There is no visible pattern. Then change one early letter: everything after it changes.
+{{diy:chaocipher}}
 @break
 **Recognise it:** flat, no period, 26 letters. **Break it:** ciphertext-only attacks are hard. With known plaintext the starting alphabets can be recovered, because the moves are deterministic: each letter pair fixes a relative position, and contradictions prune the search quickly.
 @world
